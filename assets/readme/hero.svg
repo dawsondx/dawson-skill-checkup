@@ -73,24 +73,24 @@
     <!-- Card Header -->
     <text x="26" y="38" fill="#93C5FD"
           font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="18" font-weight="700">CONTEXT TELEMETRY</text>
-    <rect x="278" y="16" width="98" height="28" rx="14" fill="#113A34" stroke="#2DD4A4" stroke-width="1.2"/>
-    <text x="327" y="36" text-anchor="middle" fill="#2DD4A4"
+          font-size="17" font-weight="700">HEALTH SCORE · 百分制</text>
+    <rect x="276" y="16" width="100" height="28" rx="14" fill="#113A34" stroke="#2DD4A4" stroke-width="1.2"/>
+    <text x="326" y="36" text-anchor="middle" fill="#2DD4A4"
           font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="18" font-weight="700">-84%</text>
+          font-size="16" font-weight="700">38 → 95</text>
 
     <!-- Semicircular Gauge Arc -->
     <path d="M 88 176 A 112 112 0 0 1 312 176" fill="none" stroke="#1E345E" stroke-width="18" stroke-linecap="round"/>
-    <!-- Healthy Emerald Arc (~38% of 10K budget) -->
-    <path d="M 88 176 A 112 112 0 0 1 182 66" fill="none" stroke="#2DD4A4" stroke-width="18" stroke-linecap="round"/>
+    <!-- Healthy Emerald Arc (95/100 score) -->
+    <path d="M 88 176 A 112 112 0 0 1 306 140" fill="none" stroke="#2DD4A4" stroke-width="18" stroke-linecap="round"/>
 
     <!-- Center Readout -->
-    <text x="200" y="148" text-anchor="middle" fill="#2DD4A4"
+    <text x="200" y="146" text-anchor="middle" fill="#2DD4A4"
           font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="40" font-weight="800">4,239</text>
+          font-size="44" font-weight="800">95<tspan font-size="20" fill="#94A3B8" font-weight="700">/100</tspan></text>
     <text x="200" y="176" text-anchor="middle" fill="#94A3B8"
           font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18" font-weight="500">常驻 tokens · 健康绿区</text>
+          font-size="17" font-weight="500">整理后预计 · 省 84% 上下文</text>
 
     <!-- Before / After Divider -->
     <line x1="26" y1="204" x2="374" y2="204" stroke="#1E3560" stroke-width="1.5" stroke-dasharray="5 5"/>
@@ -98,10 +98,10 @@
     <!-- Before vs After Metrics -->
     <text x="26" y="238" fill="#94A3B8"
           font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">体检前 224 项</text>
-    <text x="374" y="238" text-anchor="end" fill="#F87171"
+          font-size="17">现状 38 分 · 26,085 tok</text>
+    <text x="374" y="238" text-anchor="end" fill="#2DD4A4"
           font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="20" font-weight="700">26,085 tok</text>
+          font-size="18" font-weight="700">→ 4,239 tok</text>
 
     <!-- 4-Tier Mini Bar -->
     <g transform="translate(26, 256)">
