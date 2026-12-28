@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200" height="300" viewBox="0 0 1200 300"
      role="img" aria-labelledby="wf-title wf-desc">
-  <title id="wf-title">skill-checkup 零命令行闭环工作流</title>
+  <title id="wf-title">dawson-skill-checkup 零命令行闭环工作流</title>
   <desc id="wf-desc">Four-step closed loop: 1. Cross-tool local scan; 2. Interactive offline HTML clinic; 3. Copy natural-language prompt; 4. Agent backs up, cleans up, fixes configs, and verifies.</desc>
 
   <rect x="0" y="0" width="1200" height="300" rx="22" fill="#0D1B36"/>

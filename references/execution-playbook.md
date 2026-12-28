@@ -1,6 +1,6 @@
-# Skill Checkup · Phase 2 Safe Execution Playbook
+# dawson-skill-checkup · Phase 2 Safe Execution Playbook
 
-Follow this playbook whenever executing a user's confirmed Skill Checkup plan (whether pasted from Step 4 of the interactive HTML report or confirmed directly in chat).
+Follow this playbook whenever executing a user's confirmed Dawson Skill Checkup plan (whether pasted from Step 4 of the interactive HTML report or confirmed directly in chat).
 
 ## Safety Invariants
 

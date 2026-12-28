@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-skill-checkup :: Cross-platform Agent Skill Scanner & Health Diagnostic (v2.1)
+dawson-skill-checkup (skill-checkup) :: Cross-platform Agent Skill Scanner & Health Diagnostic (v2.1)
 Zero external dependencies (Python 3.9+ stdlib only).
 
 Key features:

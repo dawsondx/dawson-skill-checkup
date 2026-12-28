@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skill Checkup · AI 技能深度体检工作台</title>
+  <title>dawson-skill-checkup · Skill 深度体检工作台</title>
   <style>
     :root {
       --bg: #F3F6FA;
@@ -142,6 +142,7 @@
       letter-spacing: -0.01em;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
     .brand-tag {
@@ -1289,6 +1290,26 @@
       color: var(--brand);
       border: 1px solid var(--brand-border);
     }
+    .report-footer {
+      margin-top: 20px;
+      padding: 14px 4px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .report-footer a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .report-footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -1303,7 +1324,7 @@
         </div>
         <div>
           <div class="brand-title">
-            Skill Checkup 技能体检工作台
+            dawson-skill-checkup · Skill 深度体检工作台
             <span class="brand-tag" id="source-mode-badge">通用体检报告</span>
           </div>
           <div class="brand-sub" id="scan-meta-line">正在读取扫描数据…</div>
@@ -1730,6 +1751,11 @@
           <textarea id="agent-prompt-box" class="prompt-box" spellcheck="false"></textarea>
         </div>
       </section>
+
+      <footer class="report-footer">
+        <span><strong>dawson-skill-checkup</strong> · Skill 深度体检工作台（本地离线运行，数据不出本机）</span>
+        <a href="https://github.com/dawsondx/dawson-skill-checkup" target="_blank" rel="noopener noreferrer">GitHub · dawsondx/dawson-skill-checkup ↗</a>
+      </footer>
     </main>
   </div>
 

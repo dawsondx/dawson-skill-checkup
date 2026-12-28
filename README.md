@@ -1,11 +1,13 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="skill-checkup — AI Agent 技能深度体检工作台，百分制健康分从 38 分提升至 95 分，常驻上下文立省 84%">
+  <img src="./assets/readme/hero.svg" width="100%" alt="dawson-skill-checkup · Skill 深度体检工作台 — 百分制健康分从 38 分提升至 95 分，常驻上下文立省 84%">
 </p>
+
+<h1 align="center">dawson-skill-checkup · Skill 深度体检工作台</h1>
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
   <a href="#界面实拍与核心能力">界面实拍</a> ·
-  <a href="#为什么需要-skill-checkup">解决什么痛点</a> ·
+  <a href="#为什么需要-dawson-skill-checkup">解决什么痛点</a> ·
   <a href="#工作原理">工作原理</a> ·
   <a href="#兼容性与安全机制">兼容性与安全</a>
 </p>
@@ -14,7 +16,7 @@
 
 **装了几十上百个 Agent Skill 后，上下文不断报超标、AI 越用越笨，甚至有些 Skill 在对话框里输 `/` 怎么都找不到？**
 
-`skill-checkup` 是一个**跨平台、零第三方依赖**的通用 Agent Skill。它能在几秒内扫描你电脑里全部用户级与工作区 Skill，结合**真实历史调用日志**与**隐藏配置文件**生成一份可离线打开的交互式 HTML 体检工作台；你在网页上点选去留与恢复项后，**一键复制自然语言指令粘贴回对话框**，由 AI 自动完成备份、瘦身、路径修复与前后验收——全程无需自己敲一行终端命令。
+`dawson-skill-checkup`（Dawson Skill Checkup，内部 Skill 标识 `skill-checkup`）是一个**跨平台、零第三方依赖**的通用 Agent Skill。它能在几秒内扫描你电脑里全部用户级与工作区 Skill，结合**真实历史调用日志**与**隐藏配置文件**生成一份可离线打开的交互式 HTML 体检工作台；你在网页上点选去留与恢复项后，**一键复制自然语言指令粘贴回对话框**，由 AI 自动完成备份、瘦身、路径修复与前后验收——全程无需自己敲一行终端命令。
 
 ---
 
@@ -25,7 +27,7 @@
 告别让人摸不着头脑的术语和“还没执行就先报健康”的误导——打开首页默认展示**当前实测百分制健康分**（透明拆解上下文负载 45 分 + 有效使用率 25 分 + 配置路径 20 分 + 无撞车污染 10 分），顶部可随时在「当前现状」与「整理后预计」之间一键对照；首屏直接呈现诊断结论、主要膨胀源与历史高频 TOP 10，底部固定停靠**步骤推进栏**，滚动到任何位置都能顺手点「下一步」：
 
 <p align="center">
-  <img src="./assets/readme/screen-overview.png" width="100%" alt="Skill Checkup 第 1 步体检总览：百分制双态健康仪表、首屏诊断结论、膨胀源解剖、历史高频 TOP 10 与吸底步骤推进栏">
+  <img src="./assets/readme/screen-overview.png" width="100%" alt="Dawson Skill Checkup 第 1 步体检总览：百分制双态健康仪表、首屏诊断结论、膨胀源解剖、历史高频 TOP 10 与吸底步骤推进栏">
 </p>
 
 | 处置方式 | 一句话解释 | 常驻 Token 占用 | 适用场景 |
@@ -44,7 +46,7 @@
 第 2 步不仅把隐藏问题翻译成大白话并写明**「修完后会怎样」**，还提供专属恢复台——**把「仍在电脑里但被关掉的 Skill」与「已卸载技能的僵尸配置残留」分开**，你可以逐个点击 `保持关闭 · 点此启用`，精准恢复你真正想要的技能：
 
 <p align="center">
-  <img src="./assets/readme/screen-reenable.png" width="100%" alt="Skill Checkup 第 2 步隐藏关闭与排障：逐个勾选重新启用被配置关闭的 Skill，并一键清理僵尸残留记录">
+  <img src="./assets/readme/screen-reenable.png" width="100%" alt="Dawson Skill Checkup 第 2 步隐藏关闭与排障：逐个勾选重新启用被配置关闭的 Skill，并一键清理僵尸残留记录">
 </p>
 
 ---
@@ -56,7 +58,7 @@
 滚动长列表时，筛选栏与当前聚焦范围始终吸顶可见；单项点右侧四段开关即可即时切换（Toast 附带**一键撤销**）；需要批量处理时，**先显式勾选目标项才会浮现上下文批量操作条**（批量卸载 ≥ 5 项还需二次点击确认），既高效又绝不误伤其他技能：
 
 <p align="center">
-  <img src="./assets/readme/screen-triage.png" width="100%" alt="Skill Checkup 第 3 步逐项决策工作台：吸顶筛选栏、聚焦范围提示、显式多选勾选与上下文浮现批量条">
+  <img src="./assets/readme/screen-triage.png" width="100%" alt="Dawson Skill Checkup 第 3 步逐项决策工作台：吸顶筛选栏、聚焦范围提示、显式多选勾选与上下文浮现批量条">
 </p>
 
 ---
@@ -68,12 +70,12 @@
 第 4 步不再让你去终端敲一长串危险命令，而是自动编译为一段结构严谨的自然语言执行指令——**一键复制，粘贴回你的 AI 对话框发送**，AI 就会按内置安全手册自动先备份、再清理、最后跑前后对比验收：
 
 <p align="center">
-  <img src="./assets/readme/screen-handoff.png" width="100%" alt="Skill Checkup 第 4 步零命令行交付：自动记录操作账本并生成自然语言执行指令，一键复制粘贴给 AI 代劳">
+  <img src="./assets/readme/screen-handoff.png" width="100%" alt="Dawson Skill Checkup 第 4 步零命令行交付：自动记录操作账本并生成自然语言执行指令，一键复制粘贴给 AI 代劳">
 </p>
 
 ---
 
-## 为什么需要 skill-checkup？
+## 为什么需要 dawson-skill-checkup？
 
 - **不是猜“谁没用”，而是挖真实调用证据**：扫描 Antigravity 2.0（含 Windows 双反斜杠转义路径）、Claude Code、Codex 的本地历史会话与命令记录，并**精准剔除系统提示词（System Prompt）里的全量列表干扰**，真实统计每个 Skill 到底用过几次。
 - **专治“寄生膨胀源”**：一眼识别被递归平铺成几十个顶层 Skill 的原子套件（如多子目录工作流）、自带十几份示例文件的 `examples/`、误提交的 `node_modules` 与测试占位 Skill。
@@ -85,7 +87,7 @@
 ## 工作原理
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="skill-checkup 四步闭环工作流：全量扫描、交互决策、复制指令、安全落地">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="dawson-skill-checkup 四步闭环工作流：全量扫描、交互决策、复制指令、安全落地">
 </p>
 
 ---
@@ -97,25 +99,27 @@
 **方式 1：使用 Skillshare（推荐）**
 
 ```bash
-skillshare install dawsondx/skill-checkup
+skillshare install dawsondx/dawson-skill-checkup
 skillshare sync
 ```
 
 **方式 2：使用 Vercel `skills` CLI**
 
 ```bash
-npx skills add dawsondx/skill-checkup
+npx skills add dawsondx/dawson-skill-checkup
 ```
 
 **方式 3：手动克隆到任意 Agent 的全局 Skills 目录**
 
 ```bash
 # Antigravity 2.0（Windows / macOS / Linux）
-git clone https://github.com/dawsondx/skill-checkup.git ~/.gemini/config/skills/skill-checkup
+git clone https://github.com/dawsondx/dawson-skill-checkup.git ~/.gemini/config/skills/skill-checkup
 
 # 或 Claude Code
-git clone https://github.com/dawsondx/skill-checkup.git ~/.claude/skills/skill-checkup
+git clone https://github.com/dawsondx/dawson-skill-checkup.git ~/.claude/skills/skill-checkup
 ```
+
+> **命名与兼容性说明**：GitHub 仓库现已统一使用 Dawson 前缀（`dawsondx/dawson-skill-checkup`）；为确保已安装老用户平滑过渡与各工具 `/skill-checkup` 触发词向后兼容，`SKILL.md` 的内部 `name` 标识保持为 `skill-checkup`，在对话中提到 `dawson-skill-checkup` 或 `skill-checkup` 均可正常触发。
 
 ### 第一次使用
 
@@ -154,7 +158,7 @@ python scripts/render_report.py --input audit_raw.json --out skill-checkup-repor
 ## 目录结构
 
 ```text
-skill-checkup/
+dawson-skill-checkup/                 # 内部 Skill 标识保持为 skill-checkup
 ├── SKILL.md                          # Agent 双模式主协议（Phase 1 体检生成 / Phase 2 接指令安全执行）
 ├── scripts/
 │   ├── scan_audit.py                 # 跨平台零依赖扫描器（9 大赛道 + 隐藏关闭 + 真实使用频次）

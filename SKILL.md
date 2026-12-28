@@ -5,10 +5,11 @@ description: >
   Claude Code, Codex, Cursor, Trae, and Kiro. Use whenever the user says their skills are too
   many, context exceeds limits, wants a skill health checkup, wants to find rarely/never-used
   skills, asks why some skills are hidden/disabled or missing from `/` slash menus, or pastes
-  a generated Skill Checkup execution instruction to clean up and fix their skill setup.
+  a generated Dawson Skill Checkup (dawson-skill-checkup / skill-checkup) execution instruction
+  to clean up and fix their skill setup.
 ---
 
-# Skill Checkup · AI 技能深度体检台
+# dawson-skill-checkup · Skill 深度体检工作台
 
 Give the user a high-dimension, data-backed checkup of their entire Agent skill ecosystem, uncover hidden disabled configs and path mismatches, and deliver an interactive HTML decision workbench that turns their clicks into a one-click natural-language prompt for their AI Agent to execute—zero manual CLI commands required.
 

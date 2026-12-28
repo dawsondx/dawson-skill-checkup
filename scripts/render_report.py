@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-skill-checkup :: Standalone Interactive HTML Report Renderer
+dawson-skill-checkup (skill-checkup) :: Standalone Interactive HTML Report Renderer
 Injects audit JSON cleanly into assets/report_template.html with zero external dependencies.
 """
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Render interactive Skill Checkup HTML from audit JSON.")
+    parser = argparse.ArgumentParser(description="Render interactive Dawson Skill Checkup HTML from audit JSON.")
     parser.add_argument("--input", required=True, help="Path to audit JSON (from scan_audit.py or agent-refined)")
     parser.add_argument("--out", default="skill-checkup-report.html", help="Output standalone HTML path")
     parser.add_argument("--template", default="", help="Optional custom HTML template path")
@@ -35,7 +35,7 @@ def main():
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
-    print(f"Rendered interactive Skill Checkup report -> {out_path.resolve()} ({out_path.stat().st_size:,} bytes)")
+    print(f"Rendered interactive Dawson Skill Checkup report -> {out_path.resolve()} ({out_path.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":
