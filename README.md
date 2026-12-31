@@ -27,8 +27,15 @@
 告别让人摸不着头脑的术语和“还没执行就先报健康”的误导——打开首页默认展示**当前实测百分制健康分**（透明拆解上下文负载 45 分 + 有效使用率 25 分 + 配置路径 20 分 + 无撞车污染 10 分），顶部可随时在「当前现状」与「整理后预计」之间一键对照；首屏直接呈现诊断结论、主要膨胀源与历史高频 TOP 10，底部固定停靠**步骤推进栏**，滚动到任何位置都能顺手点「下一步」：
 
 <p align="center">
-  <img src="./assets/readme/screen-overview.png" width="100%" alt="Dawson Skill Checkup 第 1 步体检总览：百分制双态健康仪表、首屏诊断结论、膨胀源解剖、历史高频 TOP 10 与吸底步骤推进栏">
+  <img src="./assets/readme/screen-overview.png" width="100%" alt="Dawson Skill Checkup 第 1 步体检总览：暖纸浅色主题下的百分制双态健康仪表、首屏诊断结论、膨胀源解剖、历史高频 TOP 10 与吸底步骤推进栏">
 </p>
+
+<details>
+<summary>🌙 展开查看「暗房墨色」夜间主题实拍（顶栏按钮或按 <code>D</code> 键圆形扩散切换）</summary>
+<p align="center">
+  <img src="./assets/readme/screen-dark.png" width="100%" alt="Dawson Skill Checkup 暗房墨色主题实拍：低眩光暖调深墨双主题视觉，保持高对比度可读性">
+</p>
+</details>
 
 | 处置方式 | 一句话解释 | 常驻 Token 占用 | 适用场景 |
 | :--- | :--- | :---: | :--- |
@@ -80,7 +87,7 @@
 - **不是猜“谁没用”，而是挖真实调用证据**：扫描 Antigravity 2.0（含 Windows 双反斜杠转义路径）、Claude Code、Codex 的本地历史会话与命令记录，并**精准剔除系统提示词（System Prompt）里的全量列表干扰**，真实统计每个 Skill 到底用过几次。
 - **专治“寄生膨胀源”**：一眼识别被递归平铺成几十个顶层 Skill 的原子套件（如多子目录工作流）、自带十几份示例文件的 `examples/`、误提交的 `node_modules` 与测试占位 Skill。
 - **跨工具隐藏开关全透视**：同时排查 Claude `skillOverrides`、Codex `config.toml`、Skillshare `.skillignore` / `exclude`、Antigravity 2.0 路径错位与 Windows 软链兼容坑、Codex 双重加载冲突。
-- **纯标准库 + 离线单文件**：扫描脚本仅用 Python 3 标准库，生成的 HTML 不依赖任何外部 CDN，断网在任何浏览器都能秒开（支持深浅色主题切换）。
+- **纯标准库 + 离线单文件 + 双主题**：扫描脚本仅用 Python 3 标准库，生成的 HTML 零外部字体与 CDN 依赖，断网秒开，内置编辑部暖纸 / 暗房墨色双主题（支持 `D` 键快速切换）。
 
 ---
 

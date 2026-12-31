@@ -1,107 +1,129 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="1200" height="300" viewBox="0 0 1200 300"
+     width="1200" height="316" viewBox="0 0 1200 316"
      role="img" aria-labelledby="wf-title wf-desc">
   <title id="wf-title">dawson-skill-checkup 零命令行闭环工作流</title>
-  <desc id="wf-desc">Four-step closed loop: 1. Cross-tool local scan; 2. Interactive offline HTML clinic; 3. Copy natural-language prompt; 4. Agent backs up, cleans up, fixes configs, and verifies.</desc>
+  <desc id="wf-desc">Four-step closed loop in editorial warm-paper design: 01 Cross-tool local scan; 02 Interactive offline HTML clinic; 03 Copy natural-language prompt; 04 Agent backs up, cleans up, fixes configs, and verifies.</desc>
 
-  <rect x="0" y="0" width="1200" height="300" rx="22" fill="#0D1B36"/>
-  <rect x="1" y="1" width="1198" height="298" rx="21" fill="none" stroke="#223B6B" stroke-width="2"/>
+  <defs>
+    <radialGradient id="wf-glow-a" cx="8%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#D9553A" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#D9553A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wf-glow-b" cx="92%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#0F5F58" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0F5F58" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
 
-  <!-- Header -->
-  <text x="48" y="54" fill="#F8FAFC"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-        font-size="28" font-weight="800">四步闭环：从扫描体检到 AI 自动落地（全程免敲命令行）</text>
+  <!-- Outer Editorial Warm Paper Frame -->
+  <rect x="0" y="0" width="1200" height="316" rx="22" fill="#F7F3EA"/>
+  <rect x="0" y="0" width="1200" height="316" rx="22" fill="url(#wf-glow-a)"/>
+  <rect x="0" y="0" width="1200" height="316" rx="22" fill="url(#wf-glow-b)"/>
+  <rect x="1" y="1" width="1198" height="314" rx="21" fill="none" stroke="#E4D9C6" stroke-width="2"/>
 
-  <!-- Step 1 -->
-  <g transform="translate(48, 86)">
-    <rect x="0" y="0" width="248" height="172" rx="16" fill="#13274D" stroke="#2C4C8A" stroke-width="1.5"/>
-    <rect x="18" y="18" width="40" height="32" rx="8" fill="#2563EB"/>
-    <text x="38" y="41" text-anchor="middle" fill="#FFFFFF"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="20" font-weight="800">01</text>
-    <text x="70" y="42" fill="#F8FAFC"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="22" font-weight="700">全量扫描</text>
-    <text x="18" y="86" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">盘点全局与工作区技能</text>
-    <text x="18" y="116" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">挖掘历史真实调用次数</text>
-    <text x="18" y="146" fill="#93C5FD"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">揪出隐藏关闭与错位路径</text>
+  <!-- Editorial Kicker + Serif Header -->
+  <line x1="48" y1="38" x2="68" y2="38" stroke="#D9553A" stroke-width="1.5"/>
+  <text x="78" y="42.5" fill="#B23C24"
+        font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace"
+        font-size="12.5" font-weight="700" letter-spacing="1.5">WORKFLOW · ZERO-CLI CLOSED LOOP</text>
+  <text x="48" y="76" fill="#17130E"
+        font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif"
+        font-size="26" font-weight="700">四步闭环：从扫描体检到 AI 自动落地（全程免敲命令行）</text>
+
+  <!-- Step 01 -->
+  <g transform="translate(48, 102)">
+    <rect x="0" y="0" width="248" height="176" rx="14" fill="#FFFCF6" stroke="#E4D9C6" stroke-width="1.4"/>
+    <rect x="18" y="18" width="38" height="30" rx="7" fill="#17130E"/>
+    <text x="37" y="39" text-anchor="middle" fill="#FBF7EE"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace"
+          font-size="16" font-weight="700">01</text>
+    <text x="68" y="40" fill="#17130E"
+          font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif"
+          font-size="21" font-weight="700">全量扫描</text>
+    <line x1="18" y1="62" x2="230" y2="62" stroke="#EFE7D8" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="18" y="92" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16">盘点全局与工作区技能</text>
+    <text x="18" y="122" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16">挖掘历史真实调用次数</text>
+    <text x="18" y="152" fill="#B23C24"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16" font-weight="600">揪出隐藏关闭与错位路径</text>
   </g>
 
-  <!-- Arrow 1->2 -->
-  <path d="M 304 172 H 328 M 320 163 L 330 172 L 320 181" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 304 190 H 326 M 319 182 L 328 190 L 319 198" fill="none" stroke="#B23C24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Step 2 -->
-  <g transform="translate(336, 86)">
-    <rect x="0" y="0" width="248" height="172" rx="16" fill="#13274D" stroke="#2C4C8A" stroke-width="1.5"/>
-    <rect x="18" y="18" width="40" height="32" rx="8" fill="#4F46E5"/>
-    <text x="38" y="41" text-anchor="middle" fill="#FFFFFF"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="20" font-weight="800">02</text>
-    <text x="70" y="42" fill="#F8FAFC"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="22" font-weight="700">交互决策</text>
-    <text x="18" y="86" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">按 9 大功能赛道横向对比</text>
-    <text x="18" y="116" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">点选常驻/暂存/项目/清理</text>
-    <text x="18" y="146" fill="#A5B4FC"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">逐个勾选恢复被关闭技能</text>
+  <!-- Step 02 -->
+  <g transform="translate(336, 102)">
+    <rect x="0" y="0" width="248" height="176" rx="14" fill="#FFFCF6" stroke="#E4D9C6" stroke-width="1.4"/>
+    <rect x="18" y="18" width="38" height="30" rx="7" fill="#5B4E78"/>
+    <text x="37" y="39" text-anchor="middle" fill="#FFFCF6"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace"
+          font-size="16" font-weight="700">02</text>
+    <text x="68" y="40" fill="#17130E"
+          font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif"
+          font-size="21" font-weight="700">交互决策</text>
+    <line x1="18" y1="62" x2="230" y2="62" stroke="#EFE7D8" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="18" y="92" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16">按 9 大功能赛道横向对比</text>
+    <text x="18" y="122" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16">点选常驻 / 暂存 / 项目 / 清理</text>
+    <text x="18" y="152" fill="#5B4E78"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16" font-weight="600">逐个勾选恢复被关闭技能</text>
   </g>
 
-  <!-- Arrow 2->3 -->
-  <path d="M 592 172 H 616 M 608 163 L 618 172 L 608 181" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 592 190 H 614 M 607 182 L 616 190 L 607 198" fill="none" stroke="#B23C24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Step 3 -->
-  <g transform="translate(624, 86)">
-    <rect x="0" y="0" width="248" height="172" rx="16" fill="#13274D" stroke="#2C4C8A" stroke-width="1.5"/>
-    <rect x="18" y="18" width="40" height="32" rx="8" fill="#D97706"/>
-    <text x="38" y="41" text-anchor="middle" fill="#FFFFFF"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="20" font-weight="800">03</text>
-    <text x="70" y="42" fill="#F8FAFC"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="22" font-weight="700">复制指令</text>
-    <text x="18" y="86" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">自动记录每一步操作账本</text>
-    <text x="18" y="116" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">编译结构化自然语言指令</text>
-    <text x="18" y="146" fill="#FCD34D"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">粘贴回 AI 对话框即可</text>
+  <!-- Step 03 -->
+  <g transform="translate(624, 102)">
+    <rect x="0" y="0" width="248" height="176" rx="14" fill="#FFFCF6" stroke="#E4D9C6" stroke-width="1.4"/>
+    <rect x="18" y="18" width="38" height="30" rx="7" fill="#B4690E"/>
+    <text x="37" y="39" text-anchor="middle" fill="#FFFCF6"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace"
+          font-size="16" font-weight="700">03</text>
+    <text x="68" y="40" fill="#17130E"
+          font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif"
+          font-size="21" font-weight="700">复制指令</text>
+    <line x1="18" y1="62" x2="230" y2="62" stroke="#EFE7D8" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="18" y="92" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16">自动记录每一步操作账本</text>
+    <text x="18" y="122" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16">编译结构化自然语言指令</text>
+    <text x="18" y="152" fill="#8C4F08"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16" font-weight="600">粘贴回 AI 对话框即可执行</text>
   </g>
 
-  <!-- Arrow 3->4 -->
-  <path d="M 880 172 H 904 M 896 163 L 906 172 L 896 181" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 880 190 H 902 M 895 182 L 904 190 L 895 198" fill="none" stroke="#0F5F58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Step 4 -->
-  <g transform="translate(912, 86)">
-    <rect x="0" y="0" width="240" height="172" rx="16" fill="#11333B" stroke="#2DD4A4" stroke-width="1.5"/>
-    <rect x="18" y="18" width="40" height="32" rx="8" fill="#0B7A5C"/>
-    <text x="38" y="41" text-anchor="middle" fill="#FFFFFF"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="20" font-weight="800">04</text>
-    <text x="70" y="42" fill="#F8FAFC"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="22" font-weight="700">安全落地</text>
-    <text x="18" y="86" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">先全量快照与配置备份</text>
-    <text x="18" y="116" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">清理卸载 + 修复路径</text>
-    <text x="18" y="146" fill="#2DD4A4"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18">输出前后对比验收表</text>
+  <!-- Step 04 -->
+  <g transform="translate(912, 102)">
+    <rect x="0" y="0" width="240" height="176" rx="14" fill="#F2F8F6" stroke="#A8D1C9" stroke-width="1.6"/>
+    <rect x="18" y="18" width="38" height="30" rx="7" fill="#0F5F58"/>
+    <text x="37" y="39" text-anchor="middle" fill="#FFFCF6"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace"
+          font-size="16" font-weight="700">04</text>
+    <text x="68" y="40" fill="#17130E"
+          font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif"
+          font-size="21" font-weight="700">安全落地</text>
+    <line x1="18" y1="62" x2="222" y2="62" stroke="#C5E1DB" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="18" y="92" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16">先全量快照与配置备份</text>
+    <text x="18" y="122" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16">瘦身清理 + 路径自动修复</text>
+    <text x="18" y="152" fill="#0F5F58"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="16" font-weight="600">输出前后对比验收表</text>
   </g>
 </svg>

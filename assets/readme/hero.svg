@@ -2,113 +2,127 @@
      width="1200" height="380" viewBox="0 0 1200 380"
      role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">dawson-skill-checkup · Skill 深度体检工作台</title>
-  <desc id="hero-desc">Cross-platform AI Agent Skill audit and declutter clinic showing context reduction from 26,085 tokens to 4,239 tokens (-84%) across Skillshare, Antigravity, Claude Code, and Codex.</desc>
+  <desc id="hero-desc">Editorial warm-paper banner for dawson-skill-checkup showing health score improvement from 38 to 95 and always-loaded context reduction from 26,085 tokens to 4,239 tokens (-84%).</desc>
 
   <defs>
-    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B162C"/>
-      <stop offset="55%" stop-color="#0F2042"/>
-      <stop offset="100%" stop-color="#132952"/>
-    </linearGradient>
-    <linearGradient id="cobalt-badge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#1D4ED8"/>
-    </linearGradient>
+    <radialGradient id="glow-warm" cx="10%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#D9553A" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#D9553A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="92%" cy="4%" r="55%">
+      <stop offset="0%" stop-color="#0F5F58" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0F5F58" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#17130E" flood-opacity="0.06"/>
+    </filter>
   </defs>
 
-  <!-- Outer Precision Navy Shell (readable on both GitHub light & dark themes) -->
-  <rect x="0" y="0" width="1200" height="380" rx="24" fill="url(#bg-grad)"/>
-  <rect x="1" y="1" width="1198" height="378" rx="23" fill="none" stroke="#223B6B" stroke-width="2"/>
+  <!-- Outer Editorial Warm Paper Frame (clean on both GitHub light and dark themes) -->
+  <rect x="0" y="0" width="1200" height="380" rx="22" fill="#F7F3EA"/>
+  <rect x="0" y="0" width="1200" height="380" rx="22" fill="url(#glow-warm)"/>
+  <rect x="0" y="0" width="1200" height="380" rx="22" fill="url(#glow-teal)"/>
+  <rect x="1" y="1" width="1198" height="378" rx="21" fill="none" stroke="#E4D9C6" stroke-width="2"/>
 
-  <!-- Left Identity & Promise Block -->
-  <g id="title-block" transform="translate(56, 48)">
-    <!-- Pulse Icon + Category Eyebrow -->
-    <rect x="0" y="0" width="44" height="44" rx="12" fill="url(#cobalt-badge)"/>
-    <path d="M 9 22 H 15 L 19 12 L 25 32 L 29 22 H 35" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left Editorial Identity & Value Block -->
+  <g id="title-block" transform="translate(54, 46)">
+    <!-- Solid-Ink Brand Mark with Terracotta Dot -->
+    <rect x="0" y="0" width="38" height="38" rx="9" fill="#17130E"/>
+    <path d="M 8 19 H 13 L 16.5 11 L 21.5 27 L 25 19 H 30" fill="none" stroke="#FBF7EE" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="31" cy="7" r="2.8" fill="#D9553A"/>
 
-    <rect x="58" y="6" width="296" height="32" rx="16" fill="#172D59" stroke="#2D4E8C" stroke-width="1.5"/>
-    <text x="206" y="28" text-anchor="middle" fill="#93C5FD"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="18" font-weight="600">AGENT SKILL CLINIC · 通用体检</text>
+    <!-- Editorial Kicker Eyebrow -->
+    <line x1="52" y1="19" x2="72" y2="19" stroke="#D9553A" stroke-width="1.5"/>
+    <text x="82" y="24" fill="#B23C24"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace"
+          font-size="13.5" font-weight="700" letter-spacing="1.6">AGENT SKILL CLINIC · SKILL 深度体检</text>
 
-    <!-- Repository Name -->
-    <text x="0" y="112" fill="#F8FAFC"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="48" font-weight="800" letter-spacing="-1">dawson-skill-checkup</text>
+    <!-- Main Serif Headline -->
+    <text x="0" y="102" fill="#17130E"
+          font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif"
+          font-size="46" font-weight="700" letter-spacing="-0.6">dawson-skill-checkup</text>
 
-    <!-- Plain-Language Value (2 crisp lines) -->
-    <text x="0" y="162" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="22" font-weight="500">给你的 AI Agent 技能库做一次彻底体检：揪出隐藏关闭与路径错位，</text>
-    <text x="0" y="196" fill="#CBD5E1"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="22" font-weight="500">可视化决策去留，一键生成自然语言指令交回 AI 自动瘦身。</text>
+    <!-- Plain-Language Editorial Lead -->
+    <text x="0" y="150" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="19.5" font-weight="500">给你的 AI Agent 技能库做一次彻底体检：揪出隐藏关闭与路径错位，</text>
+    <text x="0" y="182" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="19.5" font-weight="500">可视化决策去留，一键生成自然语言指令交回 AI 自动瘦身。</text>
 
     <!-- Concrete Capability Pills -->
-    <g transform="translate(0, 234)">
-      <rect x="0" y="0" width="198" height="40" rx="10" fill="#102546" stroke="#26457C" stroke-width="1.5"/>
-      <circle cx="20" cy="20" r="5" fill="#2DD4A4"/>
-      <text x="34" y="26" fill="#E2E8F0"
-            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="18" font-weight="600">零依赖 · 跨平台</text>
+    <g transform="translate(0, 214)">
+      <rect x="0" y="0" width="186" height="38" rx="19" fill="#FFFCF6" stroke="#E4D9C6" stroke-width="1.4"/>
+      <circle cx="20" cy="19" r="4.5" fill="#0F5F58"/>
+      <text x="34" y="24.5" fill="#17130E"
+            font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+            font-size="15.5" font-weight="600">零依赖 · 跨平台</text>
 
-      <rect x="212" y="0" width="212" height="40" rx="10" fill="#102546" stroke="#26457C" stroke-width="1.5"/>
-      <circle cx="232" cy="20" r="5" fill="#8B9BFF"/>
-      <text x="246" y="26" fill="#E2E8F0"
-            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="18" font-weight="600">逐项恢复被关技能</text>
+      <rect x="198" y="0" width="206" height="38" rx="19" fill="#FFFCF6" stroke="#E4D9C6" stroke-width="1.4"/>
+      <circle cx="218" cy="19" r="4.5" fill="#5B4E78"/>
+      <text x="232" y="24.5" fill="#17130E"
+            font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+            font-size="15.5" font-weight="600">逐项恢复被关技能</text>
 
-      <rect x="438" y="0" width="206" height="40" rx="10" fill="#102546" stroke="#26457C" stroke-width="1.5"/>
-      <circle cx="458" cy="20" r="5" fill="#FBBF24"/>
-      <text x="472" y="26" fill="#E2E8F0"
-            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="18" font-weight="600">免命令行 AI 代劳</text>
+      <rect x="416" y="0" width="206" height="38" rx="19" fill="#FFFCF6" stroke="#E4D9C6" stroke-width="1.4"/>
+      <circle cx="436" cy="19" r="4.5" fill="#D9553A"/>
+      <text x="450" y="24.5" fill="#17130E"
+            font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+            font-size="15.5" font-weight="600">免命令行 AI 代劳</text>
     </g>
+
+    <!-- Bottom Spec Footnote -->
+    <line x1="0" y1="274" x2="622" y2="274" stroke="#E4D9C6" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="0" y="298" fill="#6E6656"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace"
+          font-size="13">离线单文件 HTML · 暖纸 / 暗房墨色双主题（按 D 切换）· Python 3 标准库</text>
   </g>
 
-  <!-- Right Native Proof Module: Real Telemetry Gauge Specimen -->
-  <g id="telemetry-specimen" transform="translate(744, 42)">
-    <rect x="0" y="0" width="400" height="296" rx="18" fill="#0E1D3A" stroke="#25427A" stroke-width="1.5"/>
+  <!-- Right Native Proof Module: Editorial Health Gauge Specimen -->
+  <g id="telemetry-specimen" transform="translate(742, 36)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="404" height="308" rx="16" fill="#FFFCF6" stroke="#E4D9C6" stroke-width="1.4"/>
 
     <!-- Card Header -->
-    <text x="26" y="38" fill="#93C5FD"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="17" font-weight="700">HEALTH SCORE · 百分制</text>
-    <rect x="276" y="16" width="100" height="28" rx="14" fill="#113A34" stroke="#2DD4A4" stroke-width="1.2"/>
-    <text x="326" y="36" text-anchor="middle" fill="#2DD4A4"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="16" font-weight="700">38 → 95</text>
+    <text x="26" y="36" fill="#6E6656"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace"
+          font-size="13.5" font-weight="700" letter-spacing="0.8">HEALTH SCORE · 百分制</text>
+    <rect x="282" y="16" width="96" height="28" rx="14" fill="#E3F1EE" stroke="#A8D1C9" stroke-width="1.2"/>
+    <text x="330" y="35" text-anchor="middle" fill="#0F5F58"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace"
+          font-size="14" font-weight="700">38 → 95</text>
 
-    <!-- Semicircular Gauge Arc -->
-    <path d="M 88 176 A 112 112 0 0 1 312 176" fill="none" stroke="#1E345E" stroke-width="18" stroke-linecap="round"/>
-    <!-- Healthy Emerald Arc (95/100 score) -->
-    <path d="M 88 176 A 112 112 0 0 1 306 140" fill="none" stroke="#2DD4A4" stroke-width="18" stroke-linecap="round"/>
+    <!-- Semicircular Gauge Arc (center 202, 160; radius 94) -->
+    <path d="M 108 160 A 94 94 0 0 1 296 160" fill="none" stroke="#EFE7D8" stroke-width="15" stroke-linecap="round"/>
+    <!-- Healthy Ink-Teal Arc (~95/100) -->
+    <path d="M 108 160 A 94 94 0 0 1 293 136" fill="none" stroke="#0F5F58" stroke-width="15" stroke-linecap="round"/>
 
-    <!-- Center Readout -->
-    <text x="200" y="146" text-anchor="middle" fill="#2DD4A4"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="44" font-weight="800">95<tspan font-size="20" fill="#94A3B8" font-weight="700">/100</tspan></text>
-    <text x="200" y="176" text-anchor="middle" fill="#94A3B8"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="17" font-weight="500">整理后预计 · 省 84% 上下文</text>
+    <!-- Score Readout Centered Inside Arch -->
+    <text x="202" y="150" text-anchor="middle" fill="#0F5F58"
+          font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif"
+          font-size="46" font-weight="700">95<tspan font-family="'JetBrains Mono', Consolas, monospace" font-size="17" fill="#6E6656" font-weight="600">/100</tspan></text>
 
-    <!-- Before / After Divider -->
-    <line x1="26" y1="204" x2="374" y2="204" stroke="#1E3560" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <!-- Subtitle Cleanly Below Arc Endpoints (Zero Touching) -->
+    <text x="202" y="194" text-anchor="middle" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="14.5" font-weight="500">整理后预计 · 立省 84% 常驻上下文</text>
+
+    <!-- Editorial Dashed Divider -->
+    <line x1="26" y1="216" x2="378" y2="216" stroke="#E4D9C6" stroke-width="1.2" stroke-dasharray="5 5"/>
 
     <!-- Before vs After Metrics -->
-    <text x="26" y="238" fill="#94A3B8"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="17">现状 38 分 · 26,085 tok</text>
-    <text x="374" y="238" text-anchor="end" fill="#2DD4A4"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="18" font-weight="700">→ 4,239 tok</text>
+    <text x="26" y="248" fill="#57503F"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+          font-size="15">现状 <tspan fill="#B23C24" font-weight="700">38 分</tspan> · 26,085 tok</text>
+    <text x="378" y="248" text-anchor="end" fill="#0F5F58"
+          font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace"
+          font-size="16" font-weight="700">→ 4,239 tok</text>
 
-    <!-- 4-Tier Mini Bar -->
-    <g transform="translate(26, 256)">
-      <rect x="0" y="0" width="46" height="12" rx="6" fill="#2DD4A4"/>
-      <rect x="52" y="0" width="38" height="12" rx="6" fill="#8B9BFF"/>
-      <rect x="96" y="0" width="22" height="12" rx="6" fill="#FBBF24"/>
-      <rect x="124" y="0" width="224" height="12" rx="6" fill="#F87171"/>
+    <!-- 4-Tier Proportional Distribution Bar -->
+    <g transform="translate(26, 266)">
+      <rect x="0" y="0" width="54" height="11" rx="5.5" fill="#0F5F58"/>
+      <rect x="60" y="0" width="46" height="11" rx="5.5" fill="#5B4E78"/>
+      <rect x="112" y="0" width="26" height="11" rx="5.5" fill="#B4690E"/>
+      <rect x="144" y="0" width="208" height="11" rx="5.5" fill="#D9553A"/>
     </g>
   </g>
 </svg>

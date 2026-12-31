@@ -1,308 +1,595 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dawson-skill-checkup · Skill 深度体检工作台</title>
+  <title>Skill 深度体检 · dawson-skill-checkup</title>
   <style>
+    /* =====================================================================
+       Skill 指北 Design System · Editorial Warm Paper & Darkroom Ink
+       100% Offline Standalone · Zero External Webfonts / CDN Assets
+       ===================================================================== */
     :root {
-      --bg: #F3F6FA;
-      --bg-elevated: #FFFFFF;
-      --bg-subtle: #EDF2F8;
-      --bg-hover: #E7EEF7;
-      --border: #DCE4F0;
-      --border-strong: #C3D0E2;
-      --ink: #0F1E3D;
-      --ink-secondary: #475569;
-      --ink-muted: #64748B;
-      --brand: #1E4ED8;
-      --brand-hover: #173EB0;
-      --brand-soft: #EBF1FF;
-      --brand-border: #B9CDFC;
+      --bg: #F7F3EA;
+      --paper: #FFFCF6;
+      --paper-2: #FBF6EC;
+      --paper-3: #FBF7EE;
 
-      --keep: #0B7A5C;
-      --keep-soft: #E7F7F2;
-      --keep-border: #A4DFCD;
+      --ink: #17130E;
+      --ink-2: #57503F;
+      --ink-3: #6E6656;
 
-      --stash: #4F46E5;
-      --stash-soft: #EEF0FF;
-      --stash-border: #C4CAFD;
+      --line: #E4D9C6;
+      --line-2: #EFE7D8;
+      --line-hi: #D3C5AC;
 
-      --project: #B45309;
-      --project-soft: #FEF5E7;
-      --project-border: #F5CE93;
+      --accent: #D9553A;
+      --accent-cta: #C44329;
+      --accent-ink: #B23C24;
+      --accent-soft: #FAE7E0;
+      --accent-border: #E8B9A8;
+      --on-accent: #FFFCF6;
 
-      --delete: #C81E3A;
-      --delete-soft: #FDF0F2;
-      --delete-border: #F4B5C0;
+      --teal: #0F5F58;
+      --teal-ink: #0F5F58;
+      --teal-soft: #E3F1EE;
+      --teal-border: #A8D1C9;
 
-      --shadow-sm: 0 1px 2px rgba(15, 30, 61, 0.05);
-      --shadow-md: 0 4px 16px rgba(15, 30, 61, 0.06), 0 1px 3px rgba(15, 30, 61, 0.04);
-      --shadow-lg: 0 12px 32px rgba(15, 30, 61, 0.10), 0 2px 6px rgba(15, 30, 61, 0.05);
+      --warn: #B4690E;
+      --warn-ink: #8C4F08;
+      --warn-soft: #FBF0DC;
+      --warn-border: #E5C896;
+
+      --stash: #5B4E78;
+      --stash-ink: #5B4E78;
+      --stash-soft: #F1EDF6;
+      --stash-border: #D2C7E2;
+
+      /* Semantic tier aliases */
+      --keep: var(--teal);
+      --keep-ink: var(--teal-ink);
+      --keep-soft: var(--teal-soft);
+      --keep-border: var(--teal-border);
+
+      --project: var(--warn);
+      --project-ink: var(--warn-ink);
+      --project-soft: var(--warn-soft);
+      --project-border: var(--warn-border);
+
+      --delete: var(--accent);
+      --delete-ink: var(--accent-ink);
+      --delete-soft: var(--accent-soft);
+      --delete-border: var(--accent-border);
+
+      --solid: #17130E;
+      --solid-ink: #FBF7EE;
+
+      --glass-top: rgba(247, 243, 234, .88);
+      --glass-bar: rgba(247, 243, 234, .94);
+
+      --cmd-bg: #221D16;
+      --cmd-ink: #F0E9DA;
+      --cmd-line: rgba(240, 233, 218, .16);
+
+      --glow-a: rgba(217, 85, 58, .05);
+      --glow-b: rgba(15, 95, 88, .045);
+      --card-sheen: rgba(217, 85, 58, .048);
+
+      --shadow-1: 0 1px 2px rgba(23,19,14,.04), 0 2px 8px rgba(23,19,14,.04);
+      --shadow-2: 0 2px 6px rgba(23,19,14,.06), 0 12px 32px rgba(23,19,14,.10);
+      --shadow-3: 0 4px 10px rgba(23,19,14,.07), 0 20px 48px rgba(23,19,14,.14);
+
+      --radius: 14px;
+      --radius-bar: 12px;
+      --radius-ctrl: 10px;
+      --radius-btn: 9px;
       --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --font-sans: "PingFang SC", "Microsoft YaHei UI", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+      --radius-xs: 5px;
+      --radius-pill: 999px;
+
+      --serif: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace;
+
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
     }
 
-    html[data-theme="dark"] {
-      --bg: #0B1220;
-      --bg-elevated: #111B2E;
-      --bg-subtle: #18243C;
-      --bg-hover: #1E2D4A;
-      --border: #243451;
-      --border-strong: #33486E;
-      --ink: #F1F5F9;
-      --ink-secondary: #B8C7DE;
-      --ink-muted: #8396B4;
-      --brand: #5B8BFF;
-      --brand-hover: #7AA2FF;
-      --brand-soft: rgba(91, 139, 255, 0.16);
-      --brand-border: rgba(91, 139, 255, 0.42);
+    :root[data-theme="dark"] {
+      --bg: #15120E;
+      --paper: #1E1A14;
+      --paper-2: #241F18;
+      --paper-3: #201B15;
 
-      --keep: #34D399;
-      --keep-soft: rgba(52, 211, 153, 0.14);
-      --keep-border: rgba(52, 211, 153, 0.38);
+      --ink: #F2EADC;
+      --ink-2: #C0B5A2;
+      --ink-3: #9C9383;
 
-      --stash: #A5B4FC;
-      --stash-soft: rgba(165, 180, 252, 0.14);
-      --stash-border: rgba(165, 180, 252, 0.38);
+      --line: #383025;
+      --line-2: #2C251C;
+      --line-hi: #4E4436;
 
-      --project: #FBBF24;
-      --project-soft: rgba(251, 191, 36, 0.14);
-      --project-border: rgba(251, 191, 36, 0.38);
+      --accent: #E4693F;
+      --accent-cta: #E4693F;
+      --accent-ink: #F0966F;
+      --accent-soft: #3A241B;
+      --accent-border: #6E3E2B;
+      --on-accent: #15120E;
 
-      --delete: #FB7185;
-      --delete-soft: rgba(251, 113, 133, 0.14);
-      --delete-border: rgba(251, 113, 133, 0.38);
+      --teal: #5FB3A3;
+      --teal-ink: #5FB3A3;
+      --teal-soft: #172B27;
+      --teal-border: #2C554C;
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.30);
-      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.42);
+      --warn: #E6A94C;
+      --warn-ink: #E6A94C;
+      --warn-soft: #332714;
+      --warn-border: #5E4722;
+
+      --stash: #B9ACDA;
+      --stash-ink: #B9ACDA;
+      --stash-soft: #282234;
+      --stash-border: #483D5E;
+
+      --solid: #F2EADC;
+      --solid-ink: #15120E;
+
+      --glass-top: rgba(21, 18, 14, .86);
+      --glass-bar: rgba(21, 18, 14, .93);
+
+      --cmd-bg: #0D0B08;
+      --cmd-ink: #EDE4D3;
+      --cmd-line: rgba(237, 228, 211, .14);
+
+      --glow-a: rgba(228, 105, 63, .055);
+      --glow-b: rgba(95, 179, 163, .05);
+      --card-sheen: rgba(242, 234, 220, .048);
+
+      --shadow-1: 0 1px 2px rgba(0,0,0,.3), 0 2px 8px rgba(0,0,0,.24);
+      --shadow-2: 0 2px 6px rgba(0,0,0,.34), 0 12px 32px rgba(0,0,0,.42);
+      --shadow-3: 0 6px 16px rgba(0,0,0,.46), 0 24px 56px rgba(0,0,0,.5);
+    }
+
+    /* Circular Theme Reveal (View Transitions API) */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 9999; }
+
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+      transition: none !important;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
+
+    html {
+      overflow-x: clip;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      overflow-x: clip;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(960px 540px at 8% -8%, var(--glow-a), transparent 64%),
+        radial-gradient(860px 480px at 92% -6%, var(--glow-b), transparent 64%);
+      background-attachment: fixed;
       color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.55;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Warm Paper Grain Overlay (Inline 140x140 SVG feTurbulence, Zero Network) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 140px 140px;
     }
 
     code, pre, .mono {
-      font-family: var(--font-mono);
+      font-family: var(--mono);
       font-variant-numeric: tabular-nums;
     }
+    p code, li code {
+      font-size: 0.88em;
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--line-hi);
+      background: var(--paper-2);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .serif { font-family: var(--serif); }
     .num { font-variant-numeric: tabular-nums; }
 
-    /* Top Header */
+    /* Editorial Kicker Eyebrow */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      line-height: 1.3;
+    }
+    .kicker::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Unified Focus Ring */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       Sticky Frosted Editorial Topbar
+       ===================================================================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: var(--glass-top);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
       max-width: 1380px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 11px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      min-width: 0;
     }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0F1E3D 0%, #1E4ED8 100%);
-      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--solid);
+      color: var(--solid-ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(30, 78, 216, 0.25);
       flex-shrink: 0;
+      box-shadow: var(--shadow-1);
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .brand-text {
+      min-width: 0;
     }
     .brand-title {
-      font-size: 15px;
+      font-family: var(--serif);
+      font-size: 17.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--ink);
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .brand-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--brand-soft);
-      color: var(--brand);
-      border: 1px solid var(--brand-border);
+    .brand-vol {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      background: var(--paper-2);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+      letter-spacing: 0.01em;
     }
     .brand-sub {
       font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 1px;
+      color: var(--ink-3);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    /* Tactile Buttons */
+    /* Theme Toggle Square Button (36x36 desktop, >=40x40 mobile) */
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-1);
+      transition: transform 80ms ease, border-color .2s var(--ease-out), color .2s var(--ease-out), background .2s var(--ease-out), box-shadow .2s var(--ease-out);
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      border-color: var(--line-hi);
+      color: var(--accent-ink);
+      background: var(--paper-2);
+      box-shadow: var(--shadow-2);
+    }
+    .theme-toggle:active {
+      transform: scale(0.98);
+    }
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* =====================================================================
+       Editorial Tactile Buttons (Paper Secondary + 1 Terracotta Primary CTA)
+       ===================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
+      border-radius: var(--radius-btn);
+      font-size: 13.5px;
       font-weight: 600;
-      font-family: inherit;
+      font-family: var(--sans);
+      line-height: 1.25;
       cursor: pointer;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      background: var(--paper);
       color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease;
+      box-shadow: var(--shadow-1);
+      transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out), background .18s ease, border-color .18s ease, color .18s ease;
       user-select: none;
       text-decoration: none;
+      white-space: nowrap;
     }
     .btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--brand);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
+      background: var(--paper-2);
+      border-color: var(--line-hi);
+      color: var(--ink);
+      box-shadow: var(--shadow-2);
     }
-    .btn:active { transform: translateY(0px); }
-    .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .btn:active {
+      transform: scale(0.98);
+      transition-duration: 80ms;
+      transition-timing-function: ease;
+    }
 
     .btn-primary {
-      background: linear-gradient(180deg, var(--brand) 0%, var(--brand-hover) 100%);
-      color: #FFFFFF;
-      border-color: var(--brand-hover);
-      box-shadow: 0 2px 8px rgba(30, 78, 216, 0.28);
+      background: var(--accent-cta);
+      color: var(--on-accent);
+      border-color: var(--accent-cta);
+      font-weight: 700;
+      box-shadow: var(--shadow-1);
     }
     .btn-primary:hover {
-      background: linear-gradient(180deg, var(--brand-hover) 0%, #123293 100%);
-      color: #FFFFFF;
-      border-color: #123293;
-      box-shadow: 0 6px 18px rgba(30, 78, 216, 0.34);
+      background: var(--accent-ink);
+      color: var(--on-accent);
+      border-color: var(--accent-ink);
+      box-shadow: var(--shadow-2);
+    }
+    :root[data-theme="dark"] .btn-primary:hover {
+      background: var(--accent-ink);
+      color: var(--on-accent);
+      border-color: var(--accent-ink);
     }
     .btn-lg {
-      padding: 12px 22px;
+      padding: 11px 20px;
       font-size: 14px;
-      border-radius: 10px;
+      border-radius: var(--radius-ctrl);
     }
     .btn-sm {
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
     }
     .btn-ghost {
       background: transparent;
       border-color: transparent;
       box-shadow: none;
-      color: var(--ink-secondary);
+      color: var(--ink-2);
     }
     .btn-ghost:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border);
+      background: var(--paper-2);
+      border-color: var(--line);
+      color: var(--ink);
       box-shadow: none;
-      transform: none;
+    }
+    .btn-teal {
+      color: var(--teal-ink);
+      border-color: var(--teal-border);
+      background: var(--teal-soft);
+    }
+    .btn-teal:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-ink);
     }
 
-    /* Main Shell: Left Cockpit Rail + Right Content Stage */
+    /* =====================================================================
+       Scheme A Interactive Card Sheen & Lift (Fine Pointer Only)
+       ===================================================================== */
+    .sheen-surface {
+      position: relative;
+      overflow: hidden;
+      transition: transform .28s var(--ease-out), box-shadow .28s var(--ease-out), border-color .28s var(--ease-out), background .2s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .sheen-surface::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--card-sheen), transparent 72%);
+        opacity: 0;
+        transition: opacity .26s ease;
+      }
+      .sheen-surface:hover::after {
+        opacity: 1;
+      }
+      .sheen-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-3);
+        border-color: var(--line-hi);
+      }
+      .sheen-lift:hover .card-hover-title {
+        color: var(--accent-ink);
+      }
+    }
+
+    /* =====================================================================
+       Main Two-Column Shell: Left Cockpit Rail + Right Content Stage
+       ===================================================================== */
     .shell {
+      position: relative;
+      z-index: 1;
       max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 24px 104px;
+      padding: 22px 24px 116px;
       display: grid;
-      grid-template-columns: 284px minmax(0, 1fr);
+      grid-template-columns: 292px minmax(0, 1fr);
       gap: 24px;
       align-items: start;
-    }
-    @media (max-width: 1020px) {
-      .shell { grid-template-columns: 1fr; padding: 16px 16px 112px; }
-      .rail { position: static !important; }
-      .action-dock-inner { grid-template-columns: 1fr !important; }
     }
 
     /* Left Cockpit Rail */
     .rail {
       position: sticky;
-      top: 74px;
+      top: 72px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
     }
     .panel {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
     }
+
+    /* Health Score Gauge Card */
     .gauge-card {
-      padding: 16px 16px 14px;
+      padding: 13px 14px 12px;
       text-align: center;
     }
     .gauge-mode-tabs {
-      display: inline-grid;
+      display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 3px;
       padding: 3px;
       width: 100%;
-      border-radius: 10px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
+      border-radius: var(--radius-ctrl);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      margin-bottom: 9px;
     }
     .gauge-mode-btn {
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--ink-secondary);
-      font-size: 11.5px;
-      font-weight: 700;
-      font-family: inherit;
+      color: var(--ink-3);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--sans);
       cursor: pointer;
-      transition: all 140ms ease;
+      transition: all .18s var(--ease-out);
     }
     .gauge-mode-btn:hover { color: var(--ink); }
     .gauge-mode-btn[data-active="true"] {
-      background: var(--bg-elevated);
+      background: var(--paper);
       color: var(--ink);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      border-color: var(--line-hi);
+      font-weight: 700;
+      box-shadow: var(--shadow-1);
     }
     .gauge-wrap {
       position: relative;
-      width: 210px;
-      height: 118px;
+      width: 202px;
+      height: 101px;
       margin: 0 auto;
     }
     .gauge-center {
       position: absolute;
-      left: 0; right: 0; bottom: 0;
+      left: 0;
+      right: 0;
+      bottom: 8px;
       text-align: center;
     }
     .gauge-score-row {
@@ -312,230 +599,197 @@
       gap: 3px;
     }
     .gauge-value {
-      font-size: 34px;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      letter-spacing: -0.03em;
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
       line-height: 1;
     }
     .gauge-max {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink-3);
+      font-family: var(--mono);
     }
     .gauge-unit {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-      font-weight: 600;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-top: 6px;
+      line-height: 1.35;
+      font-weight: 500;
     }
     .gauge-status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 8px;
-      padding: 4px 10px;
-      border-radius: 999px;
+      margin-top: 7px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
       font-size: 12px;
       font-weight: 700;
+      border: 1px solid transparent;
     }
     .gauge-compare {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 11.5px;
-      color: var(--ink-secondary);
+      gap: 4px;
+      font-size: 12px;
+      color: var(--ink-2);
       text-align: left;
     }
     .gauge-compare-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .score-breakdown-toggle {
-      margin-top: 8px;
+      margin-top: 10px;
       width: 100%;
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink-secondary);
-      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      color: var(--ink-2);
+      font-size: 12px;
       font-weight: 600;
-      font-family: inherit;
+      font-family: var(--sans);
       cursor: pointer;
-      transition: all 140ms ease;
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
     }
-    .score-breakdown-toggle:hover { border-color: var(--brand); color: var(--brand); }
+    .score-breakdown-toggle:hover {
+      border-color: var(--line-hi);
+      color: var(--accent-ink);
+      background: var(--paper-3);
+    }
     .score-breakdown {
       margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--paper-2);
+      border: 1px dashed var(--line);
       text-align: left;
-      font-size: 11px;
+      font-size: 12px;
       display: none;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
     .score-breakdown[data-open="true"] { display: flex; }
     .sb-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: var(--ink-secondary);
+      color: var(--ink-2);
     }
 
-    /* Stage 1 Diagnosis Hero Banner */
-    .diag-hero {
-      padding: 20px 22px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      box-shadow: var(--shadow-md);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 18px;
-      align-items: center;
-    }
-    @media (max-width: 820px) {
-      .diag-hero { grid-template-columns: 1fr; }
-    }
-    .diag-hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .diag-hero h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-    .diag-hero p {
-      margin: 6px 0 0;
-      font-size: 13px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-    .diag-compare-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-    .diag-metric { text-align: center; min-width: 86px; }
-    .diag-metric-lbl { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
-    .diag-metric-score { font-size: 26px; font-weight: 800; font-family: var(--font-mono); line-height: 1.15; margin-top: 2px; }
-    .diag-metric-sub { font-size: 11px; color: var(--ink-secondary); font-family: var(--font-mono); margin-top: 2px; }
-    .diag-arrow { font-size: 18px; color: var(--ink-muted); font-weight: 700; }
-
-    /* Stepper Nav */
+    /* 4-Stage Guided Stepper (1 Inverted Solid Ink Active State) */
     .stepper {
-      padding: 10px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .step-item {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-ctrl);
       border: 1px solid transparent;
       background: transparent;
-      color: var(--ink-secondary);
+      color: var(--ink-2);
       text-align: left;
       cursor: pointer;
-      font-family: inherit;
-      transition: all 140ms ease;
+      font-family: var(--sans);
+      transition: all .18s var(--ease-out);
     }
     .step-item:hover {
-      background: var(--bg-subtle);
+      background: var(--paper-2);
       color: var(--ink);
-      border-color: var(--border);
+      border-color: var(--line);
     }
     .step-item[data-active="true"] {
-      background: var(--brand-soft);
-      color: var(--brand);
-      border-color: var(--brand-border);
-      font-weight: 700;
+      background: var(--solid);
+      color: var(--solid-ink);
+      border-color: var(--solid);
+      box-shadow: var(--shadow-1);
     }
     .step-num {
       width: 24px;
       height: 24px;
-      border-radius: 7px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 12px;
       font-weight: 700;
-      font-family: var(--font-mono);
-      background: var(--bg-subtle);
-      color: var(--ink-muted);
+      font-family: var(--mono);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      color: var(--ink-3);
       flex-shrink: 0;
     }
     .step-item[data-active="true"] .step-num {
-      background: var(--brand);
-      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
     }
     .step-meta { flex: 1; min-width: 0; }
-    .step-title { font-size: 13px; line-height: 1.25; }
-    .step-sub { font-size: 11px; color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
+    .step-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .step-sub { font-size: 11.5px; color: var(--ink-3); font-weight: 400; margin-top: 2px; }
+    .step-item[data-active="true"] .step-sub {
+      color: var(--solid-ink);
+      opacity: .78;
+    }
     .step-badge {
-      font-size: 11px;
-      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-family: var(--mono);
       font-weight: 700;
       padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--delete-soft);
-      color: var(--delete);
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent-border);
+    }
+    .step-item[data-active="true"] .step-badge {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
     }
     .step-badge.brand {
-      background: var(--brand);
-      color: #fff;
+      background: var(--teal-soft);
+      color: var(--teal-ink);
+      border-color: var(--teal-border);
+    }
+    .step-item[data-active="true"] .step-badge.brand {
+      background: var(--solid-ink);
+      color: var(--solid);
+      border-color: var(--solid-ink);
     }
 
-    /* Tier Summary Mini-Buttons in Rail */
+    /* Rail 4-Tier Quick Counters */
     .rail-tiers {
-      padding: 12px;
+      padding: 9px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
     }
     .tier-mini {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--line);
+      background: var(--paper-2);
       cursor: pointer;
-      font-family: inherit;
-      transition: all 140ms ease;
-    }
-    .tier-mini:hover {
-      transform: translateY(-1px);
-      border-color: var(--brand);
-      box-shadow: var(--shadow-sm);
+      font-family: var(--sans);
+      text-align: left;
     }
     .tier-mini-top {
       display: flex;
@@ -544,42 +798,49 @@
       width: 100%;
     }
     .tier-dot {
-      width: 8px; height: 8px; border-radius: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
     }
     .tier-mini-num {
-      font-size: 17px;
-      font-weight: 800;
-      font-family: var(--font-mono);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       line-height: 1.1;
     }
     .tier-mini-lbl {
-      font-size: 11px;
-      color: var(--ink-secondary);
-      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-top: 3px;
       font-weight: 600;
     }
 
-    /* Stage Container */
+    /* =====================================================================
+       Right Main Content Stage
+       ===================================================================== */
     .stage {
       display: none;
       flex-direction: column;
       gap: 18px;
+      min-width: 0;
     }
     .stage[data-active="true"] {
       display: flex;
-      animation: fadeSlide 140ms ease-out forwards;
+      animation: fadeSlide 200ms var(--ease-out) forwards;
     }
     @keyframes fadeSlide {
-      from { opacity: 0.72; transform: translateY(4px); }
+      from { opacity: 0.72; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 22px 24px;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-1);
+      min-width: 0;
     }
     .card-header {
       display: flex;
@@ -588,89 +849,213 @@
       gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 16px;
+      padding-bottom: 13px;
+      border-bottom: 1px dashed var(--line);
     }
     .card-title {
-      font-size: 17px;
+      font-family: var(--serif);
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: var(--ink);
       margin: 0;
     }
     .card-desc {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin: 5px 0 0;
+      line-height: 1.58;
+      text-wrap: pretty;
     }
 
-    /* Onboarding 3-Step Guide Strip */
+    /* Stage 1 Editorial Diagnosis Hero */
+    .diag-hero {
+      padding: 24px 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: var(--shadow-2);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: center;
+    }
+    .diag-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .diag-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+    }
+    .diag-hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .diag-hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .diag-hero p {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.62;
+      text-wrap: pretty;
+    }
+    .diag-compare-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius-bar);
+      background: var(--paper-2);
+      border: 1px dashed var(--line-hi);
+      flex-shrink: 0;
+    }
+    .diag-metric {
+      text-align: center;
+      min-width: 92px;
+    }
+    .diag-metric-lbl {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .diag-metric-score {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.12;
+      margin-top: 4px;
+    }
+    .diag-metric-sub {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      margin-top: 4px;
+    }
+    .diag-arrow {
+      font-size: 18px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+    }
+
+    /* Editorial 2-Step Strip (Stage 2) */
     .howto-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding: 16px 18px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-elevated) 75%);
-      border: 1px solid var(--brand-border);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-1);
     }
-    @media (max-width: 760px) { .howto-strip { grid-template-columns: 1fr; } }
     .howto-step {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       align-items: flex-start;
     }
     .howto-num {
-      width: 24px; height: 24px; border-radius: 999px;
-      background: var(--brand); color: #fff;
-      font-size: 12px; font-weight: 700; font-family: var(--font-mono);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; margin-top: 1px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--solid);
+      color: var(--solid-ink);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--mono);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
-    .howto-step h4 { margin: 0; font-size: 13px; font-weight: 700; }
-    .howto-step p { margin: 2px 0 0; font-size: 12px; color: var(--ink-secondary); }
+    .howto-step h4 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .howto-step p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
 
     /* KPI Row */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
-    @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     .kpi-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-1);
+      min-width: 0;
     }
-    .kpi-label { font-size: 12px; color: var(--ink-muted); font-weight: 500; }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
     .kpi-val {
-      font-size: 26px; font-weight: 800; font-family: var(--font-mono);
-      margin-top: 6px; line-height: 1.15; letter-spacing: -0.02em;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
-    .kpi-note { font-size: 12px; color: var(--ink-secondary); margin-top: 6px; }
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 7px;
+      line-height: 1.45;
+    }
 
     /* 4-Tier Plain-Language Glossary Cards */
     .glossary-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
-    @media (max-width: 900px) { .glossary-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .glossary-grid { grid-template-columns: 1fr; } }
     .glossary-card {
-      padding: 14px 15px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--bg);
+      padding: 15px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--paper-2);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       cursor: pointer;
-      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
-    }
-    .glossary-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--brand);
     }
     .glossary-head {
       display: flex;
@@ -679,17 +1064,28 @@
       gap: 6px;
     }
     .glossary-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: 999px;
-      font-size: 12px; font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
     }
-    .glossary-card p { margin: 0; font-size: 12px; color: var(--ink-secondary); line-height: 1.5; }
+    .glossary-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.56;
+      text-wrap: pretty;
+    }
     .glossary-foot {
       margin-top: auto;
-      padding-top: 8px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
       font-size: 12px;
       font-weight: 600;
-      color: var(--brand);
+      color: var(--accent-ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -697,134 +1093,166 @@
 
     /* Proportional Stacked Bar */
     .seg-bar {
-      height: 14px;
-      border-radius: 999px;
+      height: 12px;
+      border-radius: var(--radius-pill);
       overflow: hidden;
       display: flex;
       gap: 2px;
-      background: var(--bg-subtle);
-      margin-bottom: 14px;
+      background: var(--line-2);
+      margin-bottom: 16px;
     }
     .seg-piece {
       height: 100%;
-      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 320ms var(--ease-out);
       cursor: pointer;
     }
 
-    /* Clickable Diagnostic / Bloat Cards */
+    /* Two-Column Diagnostics & Bloat Cards */
     .two-col {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 18px;
     }
-    @media (max-width: 880px) { .two-col { grid-template-columns: 1fr; } }
 
     .click-row {
       display: flex;
       flex-direction: column;
       gap: 8px;
       padding: 13px 15px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--bg);
+      border-radius: var(--radius-bar);
+      border: 1px solid var(--line);
+      background: var(--paper-2);
       cursor: pointer;
-      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
-    }
-    .click-row:hover {
-      transform: translateY(-2px);
-      border-color: var(--brand);
-      background: var(--bg-elevated);
-      box-shadow: var(--shadow-md);
     }
     .click-row-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .click-cta {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 12px; font-weight: 600; color: var(--brand);
-      padding: 2px 9px; border-radius: 999px;
-      background: var(--brand-soft);
-      border: 1px solid var(--brand-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .progress-track {
-      height: 7px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: var(--line-2);
+      overflow: hidden;
     }
-    .progress-fill { height: 100%; border-radius: 999px; }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+    }
 
-    /* Issue Cards with Tactile Toggle Switch */
+    /* Issue Cards & Tactile Switches */
     .issue-card {
       padding: 18px 20px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--bg);
+      border-radius: var(--radius-bar);
+      border: 1px solid var(--line);
+      background: var(--paper-2);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .issue-card.critical { border-left: 4px solid var(--delete); }
-    .issue-card.warning { border-left: 4px solid var(--project); }
-    .issue-card.info { border-left: 4px solid var(--brand); }
+    .issue-card.critical { border-left: 3.5px solid var(--accent); }
+    .issue-card.warning { border-left: 3.5px solid var(--warn); }
+    .issue-card.info { border-left: 3.5px solid var(--teal); }
     .issue-top {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .sev-chip {
-      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
     }
-    .sev-chip.critical { background: var(--delete-soft); color: var(--delete); border: 1px solid var(--delete-border); }
-    .sev-chip.warning { background: var(--project-soft); color: var(--project); border: 1px solid var(--project-border); }
-    .sev-chip.info { background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-border); }
+    .sev-chip.critical { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent-border); }
+    .sev-chip.warning { background: var(--warn-soft); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+    .sev-chip.info { background: var(--teal-soft); color: var(--teal-ink); border: 1px solid var(--teal-border); }
+
+    .path-slab {
+      font-size: 12px;
+      font-family: var(--mono);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--cmd-bg);
+      color: var(--cmd-ink);
+      word-break: break-all;
+      border: 1px solid var(--cmd-line);
+    }
 
     .fix-toggle-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: var(--radius-ctrl);
+      background: var(--paper);
+      border: 1px solid var(--line);
       cursor: pointer;
-      transition: border-color 140ms ease;
+      transition: border-color .18s ease, background .18s ease;
     }
-    .fix-toggle-bar:hover { border-color: var(--brand); }
+    .fix-toggle-bar:hover {
+      border-color: var(--line-hi);
+      background: var(--paper-3);
+    }
 
-    /* Real Tactile Switch */
     .switch {
       position: relative;
-      width: 42px; height: 24px;
-      border-radius: 999px;
-      background: var(--border-strong);
+      width: 42px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background: var(--line-hi);
       transition: background 180ms ease;
       flex-shrink: 0;
     }
     .switch::after {
       content: "";
       position: absolute;
-      top: 3px; left: 3px;
-      width: 18px; height: 18px;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.22);
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--paper);
+      box-shadow: var(--shadow-1);
+      transition: transform 180ms var(--ease-out);
     }
-    .switch[data-on="true"] { background: var(--brand); }
+    .switch[data-on="true"] { background: var(--teal); }
     .switch[data-on="true"]::after { transform: translateX(18px); }
 
     /* Tool Directory Panorama */
     .tool-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 10px;
     }
     .tool-tile {
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      padding: 13px 15px;
+      border-radius: var(--radius-bar);
+      border: 1px solid var(--line);
+      background: var(--paper-2);
     }
 
-    /* Triage Toolbar & Table */
+    /* =====================================================================
+       Stage 3: Triage Sticky Toolbar, Filters & Skill Cards
+       ===================================================================== */
     .toolbar {
       display: flex;
       flex-direction: column;
@@ -838,51 +1266,61 @@
     }
     .input, .select {
       padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line);
+      background: var(--paper);
       color: var(--ink);
-      font-size: 13px;
-      font-family: inherit;
-      transition: border-color 140ms ease, box-shadow 140ms ease;
+      font-size: 13.5px;
+      font-family: var(--sans);
+      transition: border-color .18s ease, box-shadow .18s ease;
     }
+    .input::placeholder { color: var(--ink-3); }
     .input:focus, .select:focus {
       outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px var(--brand-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
     .search-input { flex: 1; min-width: 220px; }
 
     .filter-pills {
-      display: flex; flex-wrap: wrap; gap: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .pill {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--ink-secondary);
-      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-2);
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      font-family: inherit;
-      transition: all 140ms ease;
+      font-family: var(--sans);
+      transition: all .18s var(--ease-out);
     }
-    .pill:hover { border-color: var(--brand); color: var(--brand); }
+    .pill:hover {
+      border-color: var(--line-hi);
+      color: var(--ink);
+      background: var(--paper-2);
+    }
     .pill[data-active="true"] {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
+      background: var(--solid);
+      color: var(--solid-ink);
+      border-color: var(--solid);
     }
 
-    /* Sticky Triage Toolbar & Explicit Multi-Select Bulk Bar */
     .triage-sticky-card {
       position: sticky;
       top: 66px;
       z-index: 25;
-      padding: 16px 18px;
-      background: color-mix(in srgb, var(--bg-elevated) 95%, transparent);
-      backdrop-filter: blur(10px);
+      padding: 14px 16px;
+      border-radius: var(--radius-bar);
+      background: var(--glass-bar);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-2);
     }
     .focus-banner {
       display: none;
@@ -890,204 +1328,251 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 9px 12px;
-      border-radius: 9px;
-      background: var(--brand-soft);
-      border: 1px solid var(--brand-border);
+      padding: 9px 13px;
+      border-radius: var(--radius-btn);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       font-size: 12.5px;
-      color: var(--brand);
+      color: var(--accent-ink);
+      font-weight: 600;
     }
     .focus-banner[data-visible="true"] { display: flex; }
 
+    /* Contextual Bulk Action Bar (Always Darkroom Ink Surface for High Focus) */
     .bulk-context-bar {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: #0F1E3D;
-      color: #F8FAFC;
-      box-shadow: var(--shadow-md);
-      animation: fadeSlide 120ms ease-out forwards;
-    }
-    html[data-theme="dark"] .bulk-context-bar {
-      background: #1D3461;
-      border: 1px solid var(--brand-border);
+      padding: 11px 15px;
+      border-radius: var(--radius-ctrl);
+      background: var(--cmd-bg);
+      color: var(--cmd-ink);
+      border: 1px solid var(--cmd-line);
+      box-shadow: var(--shadow-2);
+      animation: fadeSlide 140ms var(--ease-out) forwards;
     }
     .bulk-context-bar[data-visible="true"] { display: flex; }
     .bulk-btn {
-      padding: 5px 11px;
-      border-radius: 7px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.10);
-      color: #fff;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(240, 233, 218, .24);
+      background: rgba(240, 233, 218, .08);
+      color: var(--cmd-ink);
       font-size: 12px;
       font-weight: 700;
-      font-family: inherit;
+      font-family: var(--sans);
       cursor: pointer;
-      transition: all 130ms ease;
+      transition: transform 80ms ease, background .16s ease, border-color .16s ease;
     }
-    .bulk-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
-    .bulk-btn.keep { background: var(--keep); border-color: var(--keep); }
-    .bulk-btn.stash { background: var(--stash); border-color: var(--stash); }
-    .bulk-btn.project { background: var(--project); border-color: var(--project); }
-    .bulk-btn.delete { background: var(--delete); border-color: var(--delete); }
+    .bulk-btn:hover { background: rgba(240, 233, 218, .18); }
+    .bulk-btn:active { transform: scale(0.98); }
+    .bulk-btn.keep { background: #1D4B45; border-color: #3F8B80; color: #D7F4EE; }
+    .bulk-btn.keep:hover { background: #26615A; }
+    .bulk-btn.stash { background: #362E4B; border-color: #6B5E8E; color: #EAE4F7; }
+    .bulk-btn.stash:hover { background: #463B60; }
+    .bulk-btn.project { background: #4E3714; border-color: #9A702A; color: #FBE6BD; }
+    .bulk-btn.project:hover { background: #64471A; }
+    .bulk-btn.delete { background: #742C1E; border-color: #C75A42; color: #FDE5DC; }
+    .bulk-btn.delete:hover { background: #8F3725; }
 
     .select-all-label {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--ink-secondary);
+      color: var(--ink-2);
       cursor: pointer;
       user-select: none;
     }
     .row-checkbox {
       width: 17px;
       height: 17px;
-      accent-color: var(--brand);
+      accent-color: var(--accent);
       cursor: pointer;
       flex-shrink: 0;
       margin-top: 2px;
     }
 
-    /* Skill Item Card List (Much clearer & more spacious than cramped tables!) */
+    /* Skill Item Rows */
     .skill-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .skill-row {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 17px;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
-      transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+      box-shadow: var(--shadow-1);
     }
     .skill-row:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      border-color: var(--line-hi);
+      box-shadow: var(--shadow-2);
     }
     .skill-row[data-modified="true"] {
-      border-color: var(--brand-border);
-      background: linear-gradient(90deg, var(--brand-soft) 0%, var(--bg-elevated) 24%);
+      border-color: var(--accent-border);
+      background: linear-gradient(90deg, var(--accent-soft) 0%, var(--paper) 22%);
     }
     .skill-row[data-selected="true"] {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 2px var(--brand-soft);
-      background: var(--brand-soft);
-    }
-    @media (max-width: 820px) {
-      .skill-row { grid-template-columns: auto 1fr; align-items: start; }
-      .skill-row .seg-control { grid-column: 1 / -1; }
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-1);
+      background: var(--paper-2);
     }
     .skill-head {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .skill-name {
-      font-family: var(--font-mono);
+      font-family: var(--mono);
       font-size: 13.5px;
       font-weight: 700;
       color: var(--ink);
       word-break: break-all;
     }
     .chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 8px; border-radius: 6px;
-      font-size: 11px; font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
     }
-    .chip-neutral { background: var(--bg-subtle); color: var(--ink-secondary); }
-    .chip-used { background: var(--keep-soft); color: var(--keep); border: 1px solid var(--keep-border); }
-    .chip-warn { background: var(--project-soft); color: var(--project); border: 1px solid var(--project-border); }
-    .chip-danger { background: var(--delete-soft); color: var(--delete); border: 1px solid var(--delete-border); }
-    .chip-mod { background: var(--brand); color: #fff; }
+    .chip-neutral {
+      background: var(--paper-2);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+    }
+    .chip-domain {
+      background: var(--paper-3);
+      color: var(--ink-2);
+      border: 1px solid var(--line-hi);
+      border-radius: var(--radius-pill);
+    }
+    .chip-used {
+      background: var(--teal-soft);
+      color: var(--teal-ink);
+      border: 1px solid var(--teal-border);
+    }
+    .chip-warn {
+      background: var(--warn-soft);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-border);
+    }
+    .chip-danger {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent-border);
+    }
+    .chip-mod {
+      background: var(--solid);
+      color: var(--solid-ink);
+      border: 1px solid var(--solid);
+    }
     .skill-reason {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      margin-top: 5px;
-      line-height: 1.5;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 6px;
+      line-height: 1.55;
+      text-wrap: pretty;
     }
 
-    /* Tactile 4-Way Segmented Decision Control */
+    /* Editorial 4-Way Segmented Decision Control (Soft Tinted Active, Restrained Visuals) */
     .seg-control {
       display: inline-grid;
-      grid-template-columns: repeat(4, minmax(72px, 1fr));
+      grid-template-columns: repeat(4, minmax(74px, 1fr));
       gap: 4px;
       padding: 4px;
-      border-radius: 10px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
     }
     .seg-btn {
       padding: 7px 8px;
       border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--ink-secondary);
+      color: var(--ink-3);
       font-size: 12px;
       font-weight: 600;
-      font-family: inherit;
+      font-family: var(--sans);
       cursor: pointer;
       white-space: nowrap;
-      transition: all 130ms ease;
+      transition: all .15s var(--ease-out);
     }
     .seg-btn:hover {
-      background: var(--bg-elevated);
+      background: var(--paper);
       color: var(--ink);
+      border-color: var(--line);
+    }
+    .seg-btn:active {
+      transform: scale(0.98);
     }
     .seg-btn[data-tier="keep"][data-active="true"] {
-      background: var(--keep); color: #fff; border-color: var(--keep);
-      box-shadow: 0 2px 6px rgba(11, 122, 92, 0.25);
+      background: var(--keep-soft);
+      color: var(--keep-ink);
+      border-color: var(--keep);
+      font-weight: 700;
     }
     .seg-btn[data-tier="stash"][data-active="true"] {
-      background: var(--stash); color: #fff; border-color: var(--stash);
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+      background: var(--stash-soft);
+      color: var(--stash-ink);
+      border-color: var(--stash);
+      font-weight: 700;
     }
     .seg-btn[data-tier="project"][data-active="true"] {
-      background: var(--project); color: #fff; border-color: var(--project);
-      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+      background: var(--project-soft);
+      color: var(--project-ink);
+      border-color: var(--project);
+      font-weight: 700;
     }
     .seg-btn[data-tier="delete"][data-active="true"] {
-      background: var(--delete); color: #fff; border-color: var(--delete);
-      box-shadow: 0 2px 6px rgba(200, 30, 58, 0.25);
+      background: var(--delete-soft);
+      color: var(--delete-ink);
+      border-color: var(--delete);
+      font-weight: 700;
     }
 
     .proj-path-box {
-      margin-top: 8px;
+      margin-top: 9px;
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 12px;
+      font-size: 12.5px;
     }
     .proj-path-box input {
       flex: 1;
-      min-width: 240px;
-      padding: 5px 10px;
+      min-width: 220px;
+      padding: 6px 10px;
       font-size: 12px;
-      font-family: var(--font-mono);
-      border-radius: 7px;
-      border: 1px solid var(--project-border);
-      background: var(--project-soft);
+      font-family: var(--mono);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--warn-border);
+      background: var(--warn-soft);
       color: var(--ink);
     }
 
-    /* Stage 4: Change Ledger & Prompt Studio */
+    /* =====================================================================
+       Stage 4: Change Ledger & Natural-Language Agent Prompt Studio
+       ===================================================================== */
     .ledger-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 280px;
+      max-height: 290px;
       overflow-y: auto;
     }
     .ledger-row {
@@ -1095,78 +1580,104 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 12px;
-      border-radius: 9px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
+      padding: 10px 13px;
+      border-radius: var(--radius-ctrl);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      font-size: 13px;
     }
     .prompt-box {
       width: 100%;
-      min-height: 320px;
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
+      min-height: 340px;
+      padding: 18px 20px;
+      border-radius: var(--radius-bar);
+      border: 1px solid var(--cmd-line);
+      background: var(--cmd-bg);
+      color: var(--cmd-ink);
+      font-family: var(--mono);
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 1.7;
       resize: vertical;
       white-space: pre-wrap;
+      box-shadow: var(--shadow-1);
+    }
+    .prompt-box:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     .prompt-hero {
-      padding: 20px 22px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--brand-border);
-      background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-elevated) 60%);
+      padding: 24px 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      background: var(--paper);
+      box-shadow: var(--shadow-2);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
     }
+    .prompt-hero h2 {
+      margin: 8px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.1vw, 25px);
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .prompt-hero p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
 
-    /* Persistent Sticky Bottom Action Dock (Always Reachable Next Step!) */
+    /* =====================================================================
+       Persistent Sticky Bottom Action Dock
+       ===================================================================== */
     .action-dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 50;
-      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border-strong);
-      box-shadow: 0 -6px 24px rgba(15, 30, 61, 0.08);
+      background: var(--glass-bar);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-top: 1px solid var(--line);
+      box-shadow: var(--shadow-2);
     }
     .action-dock-inner {
       max-width: 1380px;
       margin: 0 auto;
       padding: 12px 24px;
       display: grid;
-      grid-template-columns: 284px minmax(0, 1fr);
+      grid-template-columns: 292px minmax(0, 1fr);
       gap: 24px;
       align-items: center;
     }
     .dock-left-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--ink-secondary);
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--ink-2);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .dock-step-pill {
       padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--brand-soft);
-      color: var(--brand);
-      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-xs);
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 1px solid var(--line-hi);
       font-weight: 700;
       font-size: 11.5px;
-      font-family: var(--font-mono);
+      font-family: var(--mono);
     }
     .dock-main-row {
       display: flex;
@@ -1176,39 +1687,41 @@
       flex-wrap: wrap;
     }
     .dock-summary {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
+      font-size: 13px;
+      color: var(--ink-2);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
     .dock-btns {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Toast */
+    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 84px;
+      bottom: 86px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0F1E3D;
-      color: #fff;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--solid);
+      color: var(--solid-ink);
       padding: 11px 18px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-size: 13px;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-3);
       opacity: 0;
       pointer-events: none;
-      transition: all 220ms ease;
+      transition: all 220ms var(--ease-out);
       z-index: 100;
       display: flex;
       align-items: center;
       gap: 10px;
+      max-width: calc(100vw - 32px);
     }
     .toast.show {
       opacity: 1;
@@ -1217,16 +1730,16 @@
     }
     .toast-undo {
       padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.16);
-      color: #fff;
+      border-radius: var(--radius-pill);
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
       font-size: 12px;
       font-weight: 700;
-      font-family: inherit;
+      font-family: var(--sans);
       cursor: pointer;
     }
-    .toast-undo:hover { background: rgba(255,255,255,0.30); }
+    .toast-undo:hover { opacity: .8; }
 
     .conflict-grid {
       display: grid;
@@ -1234,108 +1747,216 @@
       gap: 12px;
     }
 
-    /* Step 2B: Disabled Skills Selective Re-enable Workbench */
+    /* Step 2A: Disabled Skills Selective Re-enable Workbench */
     .disabled-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      transition: all 140ms ease;
+      padding: 13px 15px;
+      border-radius: var(--radius-bar);
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      transition: border-color .18s ease, background .18s ease;
     }
     .disabled-row:hover {
-      border-color: var(--brand-border);
-      background: var(--bg-elevated);
+      border-color: var(--line-hi);
+      background: var(--paper);
     }
     .disabled-row[data-reenable="true"] {
-      border-color: var(--keep-border);
-      background: linear-gradient(90deg, var(--keep-soft) 0%, var(--bg-elevated) 35%);
+      border-color: var(--teal-border);
+      background: linear-gradient(90deg, var(--teal-soft) 0%, var(--paper) 34%);
     }
     .reenable-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--ink-secondary);
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-hi);
+      background: var(--paper);
+      color: var(--ink-2);
       font-size: 12px;
       font-weight: 700;
+      font-family: var(--sans);
       cursor: pointer;
       white-space: nowrap;
-      transition: all 140ms ease;
+      transition: all .16s var(--ease-out);
+      flex-shrink: 0;
     }
-    .reenable-btn:hover { border-color: var(--keep); color: var(--keep); }
+    .reenable-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal-ink);
+    }
+    .reenable-btn:active { transform: scale(0.98); }
     .reenable-btn[data-on="true"] {
-      background: var(--keep);
-      border-color: var(--keep);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(11, 122, 92, 0.24);
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-ink);
     }
     .what-changes {
-      font-size: 12.5px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: var(--keep-soft);
-      border: 1px solid var(--keep-border);
-      color: var(--keep);
+      font-size: 13px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-ink);
       font-weight: 500;
+      line-height: 1.5;
     }
-    .chip-domain {
-      background: var(--brand-soft);
-      color: var(--brand);
-      border: 1px solid var(--brand-border);
-    }
+
+    /* Footer */
     .report-footer {
-      margin-top: 20px;
-      padding: 14px 4px 4px;
-      border-top: 1px solid var(--border);
+      margin-top: 22px;
+      padding: 16px 4px 6px;
+      border-top: 1px dashed var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--ink-muted);
+      font-size: 12.5px;
+      color: var(--ink-3);
     }
     .report-footer a {
-      color: var(--brand);
+      color: var(--accent-ink);
       text-decoration: none;
       font-weight: 600;
     }
     .report-footer a:hover {
       text-decoration: underline;
     }
+
+    /* =====================================================================
+       Responsive Breakpoints (Tablet & 390px Mobile)
+       ===================================================================== */
+    @media (max-width: 1020px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 16px 16px 136px;
+        gap: 16px;
+      }
+      .rail { position: static; }
+      .action-dock-inner {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 11px 16px;
+      }
+      .triage-sticky-card { top: 62px; }
+    }
+    @media (max-width: 900px) {
+      .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .diag-hero { grid-template-columns: 1fr; }
+      .diag-compare-box { justify-content: space-around; }
+      .skill-row { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+      .skill-row .seg-control { grid-column: 1 / -1; width: 100%; }
+    }
+    @media (max-width: 760px) {
+      .howto-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 9px 14px;
+        gap: 8px;
+      }
+      .brand { gap: 9px; }
+      .brand-title {
+        font-size: 16px;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+      }
+      .brand-vol, .brand-sub { display: none; }
+      .topbar-actions { gap: 6px; }
+      .topbar-actions .btn-hide-mobile { display: none; }
+      .topbar-actions .btn-sm {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .theme-toggle {
+        width: 40px;
+        height: 40px;
+      }
+      .shell {
+        padding: 14px 14px 148px;
+      }
+      .card, .diag-hero, .prompt-hero {
+        padding: 18px 16px;
+      }
+      .glossary-grid { grid-template-columns: 1fr; }
+      .disabled-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .reenable-btn { width: 100%; justify-content: center; }
+      .dock-summary { font-size: 12px; gap: 6px; }
+      .dock-btns { width: 100%; }
+      .dock-btns .btn-primary { flex: 1; }
+    }
+    @media (max-width: 480px) {
+      .seg-control {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .diag-compare-box {
+        padding: 12px 12px;
+        gap: 8px;
+      }
+      .diag-metric { min-width: 0; flex: 1; }
+      .diag-metric-score { font-size: 26px; }
+      .kpi-val { font-size: 26px; }
+    }
+
+    /* =====================================================================
+       Reduced Motion Accessibility
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .sheen-lift:hover { transform: none !important; }
+      .btn:active, .theme-toggle:active, .seg-btn:active, .bulk-btn:active { transform: none !important; }
+      .sheen-surface::after { display: none !important; }
+    }
   </style>
 </head>
 <body>
-  <!-- Sticky Topbar -->
+  <!-- Sticky Frosted Editorial Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
           </svg>
         </div>
-        <div>
+        <div class="brand-text">
           <div class="brand-title">
-            dawson-skill-checkup · Skill 深度体检工作台
-            <span class="brand-tag" id="source-mode-badge">通用体检报告</span>
+            <span>Skill 深度体检</span>
+            <span class="brand-vol" id="source-mode-badge">dawson-skill-checkup</span>
           </div>
           <div class="brand-sub" id="scan-meta-line">正在读取扫描数据…</div>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button class="btn btn-sm btn-ghost" onclick="toggleTheme()" id="theme-btn" title="切换深浅色模式">◐ 切换主题</button>
-        <button class="btn btn-sm btn-ghost" onclick="resetAllChanges()" title="撤销所有手动调整，回到初始建议">↺ 恢复建议</button>
+        <button class="btn btn-sm btn-ghost btn-hide-mobile" onclick="resetAllChanges()" title="撤销所有手动调整，回到初始建议">↺ 恢复建议</button>
         <button class="btn btn-sm" onclick="goStage(4)" title="跳过逐项微调，直接按当前方案生成指令">
           <span id="top-cta-text">直达第 4 步生成指令</span> →
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme(event)" id="theme-btn" type="button" aria-label="切换深浅色主题（快捷键 D）" title="切换深浅色主题（支持按 D 键切换）">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
         </button>
       </div>
     </div>
@@ -1344,26 +1965,26 @@
   <div class="shell">
     <!-- Left Precision Cockpit Rail -->
     <aside class="rail">
-      <!-- Live 0-100 Health Score Gauge (Defaults to CURRENT reality, toggleable to PROJECTED!) -->
+      <!-- Live 0-100 Health Score Gauge -->
       <div class="panel gauge-card">
         <div class="gauge-mode-tabs" role="tablist" aria-label="切换现状或预计健康分">
           <button class="gauge-mode-btn" id="gm-current" data-active="true" onclick="setGaugeMode('current')">当前现状</button>
           <button class="gauge-mode-btn" id="gm-projected" data-active="false" onclick="setGaugeMode('projected')">整理后预计</button>
         </div>
         <div class="gauge-wrap">
-          <svg viewBox="0 0 220 124" width="210" height="118">
-            <path d="M 22 110 A 88 88 0 0 1 198 110" fill="none" stroke="var(--bg-subtle)" stroke-width="14" stroke-linecap="round"/>
-            <path id="gauge-arc" d="M 22 110 A 88 88 0 0 1 198 110" fill="none" stroke="var(--delete)" stroke-width="14" stroke-linecap="round"
-                  stroke-dasharray="276.46" stroke-dashoffset="138" style="transition: stroke-dashoffset 420ms cubic-bezier(0.22,1,0.36,1), stroke 250ms ease;"/>
+          <svg viewBox="0 0 220 110" width="202" height="101" aria-hidden="true">
+            <path d="M 22 99 A 88 88 0 0 1 198 99" fill="none" stroke="var(--line-2)" stroke-width="13" stroke-linecap="round"/>
+            <path id="gauge-arc" d="M 22 99 A 88 88 0 0 1 198 99" fill="none" stroke="var(--accent)" stroke-width="13" stroke-linecap="round"
+                  stroke-dasharray="276.46" stroke-dashoffset="138" style="transition: stroke-dashoffset 420ms cubic-bezier(0.16,1,0.3,1), stroke 250ms ease;"/>
           </svg>
           <div class="gauge-center">
             <div class="gauge-score-row">
               <span class="gauge-value" id="gauge-score">--</span>
               <span class="gauge-max">/100</span>
             </div>
-            <div class="gauge-unit" id="gauge-subtitle">当前实测健康分</div>
           </div>
         </div>
+        <div class="gauge-unit" id="gauge-subtitle">当前实测健康分</div>
         <div class="gauge-status" id="gauge-status">计算中…</div>
         <div class="gauge-compare">
           <div class="gauge-compare-row">
@@ -1413,35 +2034,35 @@
         </button>
       </nav>
 
-      <!-- Live 4-Tier Counters (Clickable!) -->
+      <!-- Live 4-Tier Counters -->
       <div class="panel rail-tiers" title="点击任意分类直接跳转到筛选清单">
-        <button class="tier-mini" onclick="jumpTier('keep')">
+        <button class="tier-mini sheen-surface sheen-lift" onclick="jumpTier('keep')">
           <div class="tier-mini-top">
-            <span class="tier-mini-num" id="rail-keep" style="color:var(--keep);">0</span>
+            <span class="tier-mini-num" id="rail-keep" style="color:var(--keep-ink);">0</span>
             <span class="tier-dot" style="background:var(--keep);"></span>
           </div>
-          <span class="tier-mini-lbl">全局常驻 →</span>
+          <span class="tier-mini-lbl card-hover-title">全局常驻 →</span>
         </button>
-        <button class="tier-mini" onclick="jumpTier('stash')">
+        <button class="tier-mini sheen-surface sheen-lift" onclick="jumpTier('stash')">
           <div class="tier-mini-top">
-            <span class="tier-mini-num" id="rail-stash" style="color:var(--stash);">0</span>
+            <span class="tier-mini-num" id="rail-stash" style="color:var(--stash-ink);">0</span>
             <span class="tier-dot" style="background:var(--stash);"></span>
           </div>
-          <span class="tier-mini-lbl">暂存停用 →</span>
+          <span class="tier-mini-lbl card-hover-title">暂存停用 →</span>
         </button>
-        <button class="tier-mini" onclick="jumpTier('project')">
+        <button class="tier-mini sheen-surface sheen-lift" onclick="jumpTier('project')">
           <div class="tier-mini-top">
-            <span class="tier-mini-num" id="rail-project" style="color:var(--project);">0</span>
+            <span class="tier-mini-num" id="rail-project" style="color:var(--project-ink);">0</span>
             <span class="tier-dot" style="background:var(--project);"></span>
           </div>
-          <span class="tier-mini-lbl">移入单项目 →</span>
+          <span class="tier-mini-lbl card-hover-title">移入单项目 →</span>
         </button>
-        <button class="tier-mini" onclick="jumpTier('delete')">
+        <button class="tier-mini sheen-surface sheen-lift" onclick="jumpTier('delete')">
           <div class="tier-mini-top">
-            <span class="tier-mini-num" id="rail-delete" style="color:var(--delete);">0</span>
+            <span class="tier-mini-num" id="rail-delete" style="color:var(--delete-ink);">0</span>
             <span class="tier-dot" style="background:var(--delete);"></span>
           </div>
-          <span class="tier-mini-lbl">卸载清理 →</span>
+          <span class="tier-mini-lbl card-hover-title">卸载清理 →</span>
         </button>
       </div>
     </aside>
@@ -1450,13 +2071,13 @@
     <main>
       <!-- ================= STAGE 1: OVERVIEW ================= -->
       <section class="stage" id="stage-1" data-active="true">
-        <!-- Executive Diagnosis Hero (First-screen clarity, no bulky tutorial wall) -->
+        <!-- Editorial Diagnosis Hero -->
         <div class="diag-hero" id="diag-hero"></div>
 
         <!-- 4 KPI Cards -->
         <div class="kpi-grid" id="kpi-grid"></div>
 
-        <!-- Bloat Sources & Top Used (Promoted above glossary for immediate decision evidence) -->
+        <!-- Bloat Sources & Top Used -->
         <div class="two-col">
           <div class="card">
             <div class="card-header">
@@ -1500,40 +2121,40 @@
           </div>
           <div class="seg-bar" id="tier-seg-bar"></div>
           <div class="glossary-grid">
-            <div class="glossary-card" onclick="jumpTier('keep')">
+            <div class="glossary-card sheen-surface sheen-lift" onclick="jumpTier('keep')">
               <div class="glossary-head">
-                <span class="glossary-pill" style="background:var(--keep-soft);color:var(--keep);border:1px solid var(--keep-border);">● 全局常驻</span>
-                <strong class="mono num" id="g-keep" style="color:var(--keep);">0</strong>
+                <span class="glossary-pill" style="background:var(--keep-soft);color:var(--keep-ink);border:1px solid var(--keep-border);">● 全局常驻</span>
+                <strong class="mono num" id="g-keep" style="color:var(--keep-ink);">0</strong>
               </div>
               <p><strong>每天高频使用的主力技能。</strong>在所有项目的每次对话中默认可见，建议控制在 15–30 个（常驻 &lt; 5,000 tokens）。</p>
-              <div class="glossary-foot"><span>筛选查看</span><span>→</span></div>
+              <div class="glossary-foot"><span class="card-hover-title">筛选查看</span><span>→</span></div>
             </div>
 
-            <div class="glossary-card" onclick="jumpTier('stash')">
+            <div class="glossary-card sheen-surface sheen-lift" onclick="jumpTier('stash')">
               <div class="glossary-head">
-                <span class="glossary-pill" style="background:var(--stash-soft);color:var(--stash);border:1px solid var(--stash-border);">⏸ 暂存停用</span>
-                <strong class="mono num" id="g-stash" style="color:var(--stash);">0</strong>
+                <span class="glossary-pill" style="background:var(--stash-soft);color:var(--stash-ink);border:1px solid var(--stash-border);">⏸ 暂存停用</span>
+                <strong class="mono num" id="g-stash" style="color:var(--stash-ink);">0</strong>
               </div>
               <p><strong>保留文件，但先暂停加载（不占 1 个 Token）。</strong>好比把换季衣服收进衣柜：不删除，哪天想用时让 AI 重新启用即可秒恢复。</p>
-              <div class="glossary-foot"><span>筛选查看</span><span>→</span></div>
+              <div class="glossary-foot"><span class="card-hover-title">筛选查看</span><span>→</span></div>
             </div>
 
-            <div class="glossary-card" onclick="jumpTier('project')">
+            <div class="glossary-card sheen-surface sheen-lift" onclick="jumpTier('project')">
               <div class="glossary-head">
-                <span class="glossary-pill" style="background:var(--project-soft);color:var(--project);border:1px solid var(--project-border);">📁 移入单项目</span>
-                <strong class="mono num" id="g-project" style="color:var(--project);">0</strong>
+                <span class="glossary-pill" style="background:var(--project-soft);color:var(--project-ink);border:1px solid var(--project-border);">📁 移入单项目</span>
+                <strong class="mono num" id="g-project" style="color:var(--project-ink);">0</strong>
               </div>
               <p><strong>只在特定项目文件夹里生效。</strong>移到该项目的 <code>.agents/skills/</code> 中，打开这个项目自动武装，离开该项目全局 0 负担。</p>
-              <div class="glossary-foot"><span>筛选查看</span><span>→</span></div>
+              <div class="glossary-foot"><span class="card-hover-title">筛选查看</span><span>→</span></div>
             </div>
 
-            <div class="glossary-card" onclick="jumpTier('delete')">
+            <div class="glossary-card sheen-surface sheen-lift" onclick="jumpTier('delete')">
               <div class="glossary-head">
-                <span class="glossary-pill" style="background:var(--delete-soft);color:var(--delete);border:1px solid var(--delete-border);">✕ 卸载清理</span>
-                <strong class="mono num" id="g-delete" style="color:var(--delete);">0</strong>
+                <span class="glossary-pill" style="background:var(--delete-soft);color:var(--delete-ink);border:1px solid var(--delete-border);">✕ 卸载清理</span>
+                <strong class="mono num" id="g-delete" style="color:var(--delete-ink);">0</strong>
               </div>
               <p><strong>长期 0 使用、重复撞车或垃圾文件。</strong>清理后自动进入回收站/备份快照，7 天内随时可无损反悔恢复。</p>
-              <div class="glossary-foot"><span>筛选查看</span><span>→</span></div>
+              <div class="glossary-foot"><span class="card-hover-title">筛选查看</span><span>→</span></div>
             </div>
           </div>
         </div>
@@ -1541,8 +2162,7 @@
 
       <!-- ================= STAGE 2: HIDDEN DISABLED & TOOLS ================= -->
       <section class="stage" id="stage-2" data-active="false">
-        <!-- Plain-Language Stage 2 Intro -->
-        <div class="howto-strip" style="grid-template-columns:repeat(2,1fr);">
+        <div class="howto-strip">
           <div class="howto-step">
             <div class="howto-num">A</div>
             <div>
@@ -1567,7 +2187,7 @@
               <p class="card-desc" id="disabled-workbench-sub">检测到以下 Skill 当前处于配置关闭或暂存停用状态，打开开关即可恢复为「全局常驻」。</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;" id="disabled-batch-btns">
-              <button class="btn btn-sm" onclick="batchReenable(true)" style="color:var(--keep);">✓ 当前列表全部重新启用</button>
+              <button class="btn btn-sm btn-teal" onclick="batchReenable(true)">✓ 当前列表全部重新启用</button>
               <button class="btn btn-sm" onclick="batchReenable(false)">全部保持关闭</button>
             </div>
           </div>
@@ -1575,7 +2195,7 @@
           <div class="toolbar" id="disabled-toolbar" style="margin-bottom:12px;">
             <div class="toolbar-row" style="justify-content:space-between;">
               <div class="filter-pills" id="disabled-source-pills"></div>
-              <input id="disabled-search" class="input" style="min-width:220px;padding:7px 11px;font-size:12.5px;" type="text" placeholder="搜索被关闭的 Skill 名称…" oninput="renderDisabledWorkbench()" />
+              <input id="disabled-search" class="input" style="min-width:220px;padding:7px 11px;font-size:13px;" type="text" placeholder="搜索被关闭的 Skill 名称…" oninput="renderDisabledWorkbench()" />
             </div>
           </div>
 
@@ -1609,7 +2229,7 @@
 
       <!-- ================= STAGE 3: INTERACTIVE TRIAGE ================= -->
       <section class="stage" id="stage-3" data-active="false">
-        <div class="card triage-sticky-card">
+        <div class="triage-sticky-card">
           <div class="toolbar">
             <div class="toolbar-row">
               <input id="q-search" class="input search-input" type="text" placeholder="搜索 Skill 名称、功能赛道或体检诊断理由（例如 ppt / excel / dingtalk）…" oninput="onSearchOrFilterChange()" />
@@ -1636,36 +2256,36 @@
                 <button class="pill" data-f="modified" onclick="setListFilter('modified')">我手动改过的</button>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span style="font-size:12px;color:var(--ink-muted);">整体预设：</span>
+                <span style="font-size:12px;color:var(--ink-3);">整体预设：</span>
                 <button class="btn btn-sm" onclick="applyPreset('recommended')" title="恢复 AI 推荐的平衡方案">推荐平衡</button>
                 <button class="btn btn-sm" onclick="applyPreset('minimal')" title="仅常驻历史调用 Top 12，其余暂存">极简 Top12</button>
                 <button class="btn btn-sm" onclick="applyPreset('conservative')" title="凡历史调用过的全部设为常驻">用过全常驻</button>
               </div>
             </div>
 
-            <!-- Active Focus Banner (only when filtering by keyword/category from Stage 1 or search) -->
+            <!-- Active Focus Banner -->
             <div class="focus-banner" id="focus-banner" data-visible="false">
               <span id="focus-banner-text"></span>
               <div style="display:flex;gap:8px;align-items:center;">
-                <button class="btn btn-sm" onclick="selectAllVisible()" style="color:var(--brand);border-color:var(--brand-border);">☑ 勾选这批项以便批量修改</button>
+                <button class="btn btn-sm" onclick="selectAllVisible()" style="color:var(--accent-ink);border-color:var(--accent-border);">☑ 勾选这批项以便批量修改</button>
                 <button class="btn btn-sm btn-ghost" onclick="clearFilters()">✕ 清空筛选</button>
               </div>
             </div>
 
-            <!-- Clean Selection Row (No dangerous blind batch bar!) -->
-            <div class="toolbar-row" style="justify-content:space-between;padding-top:8px;border-top:1px dashed var(--border);">
+            <!-- Selection Row -->
+            <div class="toolbar-row" style="justify-content:space-between;padding-top:9px;border-top:1px dashed var(--line);">
               <label class="select-all-label">
                 <input type="checkbox" id="chk-select-visible" class="row-checkbox" style="margin-top:0;" onchange="toggleSelectAllVisible(this.checked)" />
                 <span id="list-showing">当前显示 0 / 0 个 Skill</span>
               </label>
-              <span style="font-size:12px;color:var(--ink-muted);">单项直接点右侧按钮；需要批量修改时，先勾选左侧复选框</span>
+              <span style="font-size:12px;color:var(--ink-3);">单项直接点右侧按钮；需要批量修改时，先勾选左侧复选框</span>
             </div>
 
-            <!-- Contextual Bulk Action Bar (ONLY appears when user explicitly selects >= 1 items!) -->
+            <!-- Contextual Bulk Action Bar -->
             <div class="bulk-context-bar" id="bulk-context-bar" data-visible="false">
               <div style="display:flex;align-items:center;gap:10px;font-size:13px;">
                 <strong id="bulk-selected-count">已勾选 0 项</strong>
-                <span style="opacity:0.75;font-size:12px;">仅对已勾选的 Skill 生效</span>
+                <span style="opacity:0.78;font-size:12px;">仅对已勾选的 Skill 生效</span>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <button class="bulk-btn keep" onclick="batchApplySelected('keep')">设为全局常驻</button>
@@ -1685,16 +2305,16 @@
       <section class="stage" id="stage-4" data-active="false">
         <!-- Hero Copy Banner -->
         <div class="prompt-hero">
-          <div style="max-width:600px;">
-            <div style="font-size:12px;font-weight:700;color:var(--brand);margin-bottom:4px;">STEP 4 · 零命令行交付</div>
-            <h2 style="margin:0;font-size:19px;font-weight:800;">把下面这段话复制粘贴给你的 AI，它会自动帮你全部办妥</h2>
-            <p style="margin:6px 0 0;font-size:13px;color:var(--ink-secondary);">
+          <div style="max-width:720px;">
+            <div class="kicker">STEP 4 · ZERO-CLI HANDOFF</div>
+            <h2>把下面这段话复制粘贴给你的 AI，它会自动帮你全部办妥</h2>
+            <p>
               你不需要自己打开终端敲任何命令。指令里已经完整记录了你的最终方案、手动调整、隐藏配置修复以及安全备份要求。
             </p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-primary btn-lg" onclick="copyAgentPrompt()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               一键复制给 AI 的执行指令
             </button>
             <button class="btn" onclick="downloadDecisionJson()">↓ 导出决策记录 JSON</button>
@@ -1715,22 +2335,22 @@
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:14px;">
             <div class="fix-toggle-bar" onclick="toggleSafety('backup')">
               <div>
-                <div style="font-size:12.5px;font-weight:700;">执行前自动全量备份</div>
-                <div style="font-size:11.5px;color:var(--ink-muted);">随时可回滚到改造前状态</div>
+                <div style="font-size:13px;font-weight:700;color:var(--ink);">执行前自动全量备份</div>
+                <div style="font-size:12px;color:var(--ink-3);">随时可回滚到改造前状态</div>
               </div>
               <div class="switch" id="sw-backup" data-on="true"></div>
             </div>
             <div class="fix-toggle-bar" onclick="toggleSafety('protect_links')">
               <div>
-                <div style="font-size:12.5px;font-weight:700;">保护外部工具软链不误删</div>
-                <div style="font-size:11.5px;color:var(--ink-muted);">保留 ego-browser / 第三方自带技能</div>
+                <div style="font-size:13px;font-weight:700;color:var(--ink);">保护外部工具软链不误删</div>
+                <div style="font-size:12px;color:var(--ink-3);">保留 ego-browser / 第三方自带技能</div>
               </div>
               <div class="switch" id="sw-protect_links" data-on="true"></div>
             </div>
             <div class="fix-toggle-bar" onclick="toggleSafety('verify_report')">
               <div>
-                <div style="font-size:12.5px;font-weight:700;">执行后输出前后对比验收表</div>
-                <div style="font-size:11.5px;color:var(--ink-muted);">核对最终常驻 Token 与工具可见数</div>
+                <div style="font-size:13px;font-weight:700;color:var(--ink);">执行后输出前后对比验收表</div>
+                <div style="font-size:12px;color:var(--ink-3);">核对最终常驻 Token 与工具可见数</div>
               </div>
               <div class="switch" id="sw-verify_report" data-on="true"></div>
             </div>
@@ -1746,20 +2366,20 @@
               <h2 class="card-title">自动生成的 AI 执行指令（可直接编辑微调后复制）</h2>
               <p class="card-desc">兼容 Antigravity、Claude Code、Codex、Cursor、Trae 等任何支持执行工具的 AI Agent。</p>
             </div>
-            <button class="btn btn-primary btn-sm" onclick="copyAgentPrompt()">📋 复制全文</button>
+            <button class="btn btn-sm" onclick="copyAgentPrompt()">📋 复制全文</button>
           </div>
-          <textarea id="agent-prompt-box" class="prompt-box" spellcheck="false"></textarea>
+          <textarea id="agent-prompt-box" class="prompt-box" spellcheck="false" aria-label="给 AI 的自然语言执行指令"></textarea>
         </div>
       </section>
 
       <footer class="report-footer">
-        <span><strong>dawson-skill-checkup</strong> · Skill 深度体检工作台（本地离线运行，数据不出本机）</span>
+        <span><strong style="color:var(--ink-2);">dawson-skill-checkup</strong> · Skill 深度体检工作台（本地离线运行，数据不出本机 · 按 <kbd>D</kbd> 切换日夜主题）</span>
         <a href="https://github.com/dawsondx/dawson-skill-checkup" target="_blank" rel="noopener noreferrer">GitHub · dawsondx/dawson-skill-checkup ↗</a>
       </footer>
     </main>
   </div>
 
-  <!-- Persistent Sticky Action Dock (Always visible at any scroll position!) -->
+  <!-- Persistent Sticky Action Dock -->
   <div class="action-dock" role="navigation" aria-label="步骤推进栏">
     <div class="action-dock-inner">
       <div class="dock-left-meta">
@@ -1782,17 +2402,17 @@
     const AUDIT_DATA = __AUDIT_DATA_JSON__;
 
     const TIER_INFO = {
-      keep:    { label: "全局常驻", short: "常驻", color: "var(--keep)",    soft: "var(--keep-soft)",    border: "var(--keep-border)" },
-      stash:   { label: "暂存停用", short: "暂存", color: "var(--stash)",   soft: "var(--stash-soft)",   border: "var(--stash-border)" },
-      project: { label: "移入单项目", short: "项目", color: "var(--project)", soft: "var(--project-soft)", border: "var(--project-border)" },
-      delete:  { label: "卸载清理", short: "清理", color: "var(--delete)",  soft: "var(--delete-soft)",  border: "var(--delete-border)" }
+      keep:    { label: "全局常驻", short: "常驻", bar: "var(--keep)",    ink: "var(--keep-ink)",    soft: "var(--keep-soft)",    border: "var(--keep-border)" },
+      stash:   { label: "暂存停用", short: "暂存", bar: "var(--stash)",   ink: "var(--stash-ink)",   soft: "var(--stash-soft)",   border: "var(--stash-border)" },
+      project: { label: "移入单项目", short: "项目", bar: "var(--project)", ink: "var(--project-ink)", soft: "var(--project-soft)", border: "var(--project-border)" },
+      delete:  { label: "卸载清理", short: "清理", bar: "var(--delete)",  ink: "var(--delete-ink)",  soft: "var(--delete-soft)",  border: "var(--delete-border)" }
     };
 
     const STORAGE_KEY = "skill_checkup_state_v21_" + (AUDIT_DATA.generated_at || "default");
     const BUDGET_LIMIT = (AUDIT_DATA.budget && AUDIT_DATA.budget.always_loaded_limit) || 10000;
     const HEALTHY_TARGET = (AUDIT_DATA.budget && AUDIT_DATA.budget.healthy_target) || 5000;
 
-    // Normalize skills into working state (unified functional domain + orthogonal diagnosis_tag)
+    // Normalize skills into working state
     const SKILLS = (AUDIT_DATA.skills || []).map((s, idx) => {
       const defTier = s.tier === "cold" ? "stash" : (TIER_INFO[s.tier] ? s.tier : "stash");
       return {
@@ -1817,7 +2437,7 @@
       };
     });
 
-    // Disabled entries for Step 2A selective re-enable (fallback derive from skills if older schema)
+    // Disabled entries for Step 2A selective re-enable
     const DISABLED_ENTRIES = (AUDIT_DATA.disabled_entries && AUDIT_DATA.disabled_entries.length)
       ? AUDIT_DATA.disabled_entries
       : SKILLS.filter(s => s.hiddenReasons.length > 0).map(s => ({
@@ -1840,14 +2460,14 @@
     (AUDIT_DATA.issues || []).forEach(iss => {
       FIX_STATE[iss.id] = iss.fix_default !== false;
     });
-    const REENABLE_STATE = {}; // entry.id -> boolean (user explicitly chose to re-enable this disabled skill!)
+    const REENABLE_STATE = {};
     let CLEAN_ZOMBIES = true;
     const SAFETY = { backup: true, protect_links: true, verify_report: true };
 
     let currentStage = 1;
     let listFilter = "all";
     let disabledSourceFilter = "all";
-    let gaugeMode = "current"; // Default to CURRENT real health score!
+    let gaugeMode = "current";
     let userHasInteracted = false;
     const SELECTED_IDS = new Set();
     let pendingBulkDeleteConfirm = false;
@@ -1859,11 +2479,10 @@
       4: { name: "复制 AI 执行指令", nextLabel: "📋 一键复制给 AI 的执行指令" }
     };
 
-    // Transparent 0-100 Health Score Engine (45 Context + 25 Usage Efficiency + 20 Config Health + 10 Overlap/Cleanliness)
+    // Transparent 0-100 Health Score Engine
     function computeCurrentScore() {
       const activeSkills = SKILLS.filter(s => !s.hiddenReasons.some(r => r.includes(".skillignore")));
       const tok = BEFORE_TOK;
-      // 1. Context load (max 45)
       let ctxScore = 45;
       if (tok > HEALTHY_TARGET) {
         if (tok <= BUDGET_LIMIT) {
@@ -1873,13 +2492,11 @@
           ctxScore = Math.max(4, Math.round(23 - overRatio * 19));
         }
       }
-      // 2. Usage efficiency (max 25)
       const activeCnt = Math.max(1, activeSkills.length);
       const zeroActive = activeSkills.filter(s => s.use === 0).length;
       const zeroRatio = zeroActive / activeCnt;
       const effScore = Math.max(3, Math.round(25 * (1 - zeroRatio * 0.85)));
 
-      // 3. Config & path health (max 20)
       const issues = AUDIT_DATA.issues || [];
       let cfgPenalty = 0;
       issues.forEach(i => {
@@ -1889,7 +2506,6 @@
       });
       const cfgScore = Math.max(0, 20 - Math.min(20, cfgPenalty));
 
-      // 4. Overlap & cleanliness (max 10)
       const conflictsCnt = (AUDIT_DATA.conflicts || []).length;
       const bloatCnt = (AUDIT_DATA.bloat_groups || []).length;
       const cleanPenalty = Math.min(10, Math.round(conflictsCnt * 1.2 + bloatCnt * 1.2));
@@ -1902,7 +2518,6 @@
     function computeProjectedScore() {
       const kept = SKILLS.filter(s => s.tier === "keep");
       const tok = kept.reduce((a, b) => a + b.descTokens, 0);
-      // 1. Context load (max 45)
       let ctxScore = 45;
       if (tok > HEALTHY_TARGET) {
         if (tok <= BUDGET_LIMIT) {
@@ -1912,13 +2527,11 @@
           ctxScore = Math.max(4, Math.round(23 - overRatio * 19));
         }
       }
-      // 2. Usage efficiency among kept skills (max 25)
       const keptCnt = Math.max(1, kept.length);
       const zeroKept = kept.filter(s => s.use === 0).length;
       const zeroRatio = zeroKept / keptCnt;
       const effScore = Math.max(5, Math.round(25 * (1 - zeroRatio * 0.85)));
 
-      // 3. Config & path health after enabled fixes (max 20)
       const issues = AUDIT_DATA.issues || [];
       let cfgPenalty = 0;
       issues.forEach(i => {
@@ -1929,7 +2542,6 @@
       });
       const cfgScore = Math.max(0, Math.round(20 - Math.min(20, cfgPenalty)));
 
-      // 4. Cleanliness: penalize if kept > 32 or pollution still kept (max 10)
       const pollutionKept = kept.filter(s => s.lints.includes("node-modules-pollution") || s.lints.includes("nested-example")).length;
       const overCrowded = Math.max(0, kept.length - 30);
       const cleanScore = Math.max(0, 10 - Math.min(10, pollutionKept * 4 + Math.floor(overCrowded / 4)));
@@ -1939,9 +2551,9 @@
     }
 
     function scoreVisual(score) {
-      if (score >= 85) return { color: "var(--keep)", soft: "var(--keep-soft)", label: "● 健康优秀" };
-      if (score >= 65) return { color: "var(--project)", soft: "var(--project-soft)", label: "▲ 轻度冗余，可优化" };
-      return { color: "var(--delete)", soft: "var(--delete-soft)", label: "✕ 明显过载，建议治理" };
+      if (score >= 85) return { stroke: "var(--teal)", ink: "var(--teal-ink)", soft: "var(--teal-soft)", border: "var(--teal-border)", label: "● 健康优秀" };
+      if (score >= 65) return { stroke: "var(--warn)", ink: "var(--warn-ink)", soft: "var(--warn-soft)", border: "var(--warn-border)", label: "▲ 轻度冗余，可优化" };
+      return { stroke: "var(--accent)", ink: "var(--accent-ink)", soft: "var(--accent-soft)", border: "var(--accent-border)", label: "✕ 明显过载，建议治理" };
     }
 
     function setGaugeMode(mode) {
@@ -1957,10 +2569,27 @@
       btn.textContent = !open ? "收起评分依据 ▴" : "查看百分制评分依据 ▾";
     }
 
+    function applyThemeAttr(theme) {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      const btn = document.getElementById("theme-btn");
+      if (btn) {
+        const isDark = theme === "dark";
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.title = isDark ? "切换为暖纸浅色（支持按 D 键切换）" : "切换为暗房墨色（支持按 D 键切换）";
+      }
+    }
+
     function loadSavedState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
+        if (!raw) {
+          applyThemeAttr("light");
+          return;
+        }
         const saved = JSON.parse(raw);
         if (saved.tiers) {
           SKILLS.forEach(s => {
@@ -1976,8 +2605,10 @@
         if (saved.reenable) Object.assign(REENABLE_STATE, saved.reenable);
         if (typeof saved.cleanZombies === "boolean") CLEAN_ZOMBIES = saved.cleanZombies;
         if (saved.safety) Object.assign(SAFETY, saved.safety);
-        if (saved.theme) document.documentElement.setAttribute("data-theme", saved.theme);
-      } catch (e) {}
+        applyThemeAttr(saved.theme === "dark" ? "dark" : "light");
+      } catch (e) {
+        applyThemeAttr("light");
+      }
     }
 
     function saveState() {
@@ -1988,10 +2619,11 @@
           if (s.tier !== s.defaultTier) tiers[s.rel] = s.tier;
           if (s.projectTarget !== s.defaultProjectTarget) projects[s.rel] = s.projectTarget;
         });
+        const curTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           tiers, projects, fixes: FIX_STATE, reenable: REENABLE_STATE,
           cleanZombies: CLEAN_ZOMBIES, safety: SAFETY,
-          theme: document.documentElement.getAttribute("data-theme")
+          theme: curTheme
         }));
       } catch (e) {}
     }
@@ -2017,16 +2649,87 @@
       el._timer = setTimeout(() => el.classList.remove("show"), undoAction ? 5200 : 2800);
     }
 
+    /* 550ms Circular Theme Reveal + Reduced Motion Fallback */
     function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme");
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      saveState();
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const doSwitch = () => {
+        applyThemeAttr(next);
+        saveState();
+      };
+
+      if (!document.startViewTransition || reduceMotion) {
+        doSwitch();
+        return;
+      }
+
+      const btn = document.getElementById("theme-btn");
+      let x = window.innerWidth - 36;
+      let y = 28;
+      if (btn) {
+        const rect = btn.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      document.documentElement.classList.add("theme-switching");
+      const transition = document.startViewTransition(() => {
+        doSwitch();
+      });
+
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 550,
+            easing: "cubic-bezier(0.38, 0, 0.22, 1)",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+      }).catch(() => {});
+
+      transition.finished.finally(() => {
+        document.documentElement.classList.remove("theme-switching");
+      });
+    }
+
+    /* D Key Shortcut for Theme Toggle (Excludes Editable Focus & Modifier Keys) */
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key !== "d" && e.key !== "D") return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
+        return;
+      }
+      e.preventDefault();
+      toggleTheme();
+    });
+
+    /* Fine-Pointer Mouse-Tracking Card Sheen (Scheme A) */
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.addEventListener("pointermove", (e) => {
+        const card = e.target && e.target.closest ? e.target.closest(".sheen-surface") : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left).toFixed(1) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top).toFixed(1) + "px");
+      }, { passive: true });
     }
 
     function goStage(num) {
       currentStage = num;
-      [1,2,3,4].forEach(n => {
+      [1, 2, 3, 4].forEach(n => {
         document.getElementById(`stage-${n}`).setAttribute("data-active", String(n === num));
       });
       document.querySelectorAll(".step-item").forEach(btn => {
@@ -2034,7 +2737,8 @@
       });
       if (num === 4) renderStage4();
       updateActionDock();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     }
 
     function prevStage() {
@@ -2055,7 +2759,15 @@
       if (pill) pill.textContent = `第 ${currentStage} / 4 步`;
       if (name) name.textContent = meta.name;
       if (prevBtn) prevBtn.style.display = currentStage > 1 ? "" : "none";
-      if (nextBtn) nextBtn.textContent = meta.nextLabel;
+      if (nextBtn) {
+        nextBtn.textContent = meta.nextLabel;
+        // Single-CTA focus restraint: Stage 4 hero holds the primary terracotta CTA; dock mirrors calmly
+        if (currentStage === 4) {
+          nextBtn.classList.remove("btn-primary");
+        } else {
+          nextBtn.classList.add("btn-primary");
+        }
+      }
     }
 
     function jumpTier(tier) {
@@ -2160,7 +2872,6 @@
       if (!entry) return;
       const next = !REENABLE_STATE[entryId];
       REENABLE_STATE[entryId] = next;
-      // Sync with Step 3: re-enabling a skill promotes it to 全局常驻 (keep)
       const matched = SKILLS.find(s => s.rel === entry.skill || s.name === entry.name || s.topFolder === entry.skill);
       if (matched) {
         if (next) matched.tier = "keep";
@@ -2315,11 +3026,10 @@
     function batchApplySelected(tier) {
       const targets = [...SELECTED_IDS].map(id => SKILLS[id]).filter(Boolean);
       if (!targets.length) return;
-      // Guard high-impact bulk delete (>= 5 items require 2nd click confirmation)
       if (tier === "delete" && targets.length >= 5 && !pendingBulkDeleteConfirm) {
         pendingBulkDeleteConfirm = true;
         updateSelectionUI();
-        showToast(`即将批量卸载 ${targets.length} 项，请再次点击红色按钮确认`);
+        showToast(`即将批量卸载 ${targets.length} 项，请再次点击确认`);
         return;
       }
       pendingBulkDeleteConfirm = false;
@@ -2374,7 +3084,7 @@
       const totalSess = (sess.antigravity || 0) + (sess.claude || 0) + (sess.codex || 0);
 
       document.getElementById("source-mode-badge").textContent =
-        mach.source_mode === "skillshare" ? "Skillshare 统一管理模式" : "多工具直扫模式";
+        mach.source_mode === "skillshare" ? "v2.1 · Skillshare" : "v2.1 · 多工具直扫";
       document.getElementById("scan-meta-line").textContent =
         `扫描时间 ${AUDIT_DATA.generated_at || "-"} · 共 ${SKILLS.length} 个用户级 Skill · 分析 ${totalSess} 次历史会话`;
 
@@ -2383,26 +3093,26 @@
       const isOver = BEFORE_TOK > BUDGET_LIMIT;
 
       document.getElementById("kpi-grid").innerHTML = `
-        <div class="kpi-card">
+        <div class="kpi-card sheen-surface">
           <div class="kpi-label">当前用户级 Skill 总量</div>
           <div class="kpi-val">${SKILLS.length}</div>
           <div class="kpi-note">当前工作区另含 ${m.workspace_skills_count || 0} 个项目专属 Skill</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card sheen-surface">
           <div class="kpi-label">体检前常驻上下文</div>
-          <div class="kpi-val" style="color:${isOver ? "var(--delete)" : "var(--keep)"};">${BEFORE_TOK.toLocaleString()}</div>
+          <div class="kpi-val" style="color:${isOver ? "var(--accent-ink)" : "var(--teal-ink)"};">${BEFORE_TOK.toLocaleString()}</div>
           <div class="kpi-note">${isOver ? `超出 10K 警戒线 ${ratio} 倍` : "处于 10K 安全预算内"}</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card sheen-surface">
           <div class="kpi-label">历史零使用占比</div>
-          <div class="kpi-val" style="color:${Number(zeroPct) > 50 ? "var(--project)" : "var(--keep)"};">${zeroPct}%</div>
+          <div class="kpi-val" style="color:${Number(zeroPct) > 50 ? "var(--warn-ink)" : "var(--teal-ink)"};">${zeroPct}%</div>
           <div class="kpi-note">${m.zero_use_skills || 0} 个从未调用 · 仅 ${m.used_skills || 0} 个实际用过</div>
         </div>
-        <div class="kpi-card click-row" style="padding:16px 18px;gap:0;" onclick="goStage(2)">
-          <div class="kpi-label">发现配置/隐藏关闭问题</div>
-          <div class="kpi-val" style="display:flex;align-items:center;justify-content:space-between;color:${(AUDIT_DATA.issues||[]).length ? "var(--delete)" : "var(--keep)"};">
+        <div class="kpi-card sheen-surface sheen-lift" style="cursor:pointer;" onclick="goStage(2)">
+          <div class="kpi-label">发现配置 / 隐藏关闭问题</div>
+          <div class="kpi-val" style="display:flex;align-items:center;justify-content:space-between;gap:8px;color:${(AUDIT_DATA.issues||[]).length ? "var(--accent-ink)" : "var(--teal-ink)"};">
             <span>${(AUDIT_DATA.issues||[]).length}</span>
-            <span class="click-cta">查看诊断 →</span>
+            <span class="click-cta card-hover-title">查看诊断 →</span>
           </div>
           <div class="kpi-note">${m.hidden_disabled_count || 0} 个 Skill 被后台配置隐藏关闭</div>
         </div>
@@ -2412,23 +3122,23 @@
       const bloats = AUDIT_DATA.bloat_groups || [];
       const bEl = document.getElementById("bloat-list");
       if (!bloats.length) {
-        bEl.innerHTML = `<div style="padding:18px;border-radius:10px;background:var(--keep-soft);color:var(--keep);font-size:13px;font-weight:600;">✓ 未检测到明显的嵌套套件或全家桶膨胀源，你的 Skill 结构非常干净！</div>`;
+        bEl.innerHTML = `<div style="padding:16px 18px;border-radius:var(--radius-bar);background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal-ink);font-size:13.5px;font-weight:600;">✓ 未检测到明显的嵌套套件或全家桶膨胀源，你的 Skill 结构非常干净！</div>`;
       } else {
         const maxT = Math.max(...bloats.map(b => b.tokens || 1));
         bEl.innerHTML = bloats.map(b => {
           const w = Math.max(8, Math.round(((b.tokens || 0) / maxT) * 100));
           return `
-            <div class="click-row" onclick="jumpQuery('${escapeAttr(b.query || "")}')">
+            <div class="click-row sheen-surface sheen-lift" onclick="jumpQuery('${escapeAttr(b.query || "")}')">
               <div class="click-row-top">
-                <strong style="font-size:13px;">${escapeHtml(b.title)}</strong>
+                <strong class="card-hover-title" style="font-size:13.5px;color:var(--ink);">${escapeHtml(b.title)}</strong>
                 <span class="click-cta">筛选这 ${b.count} 项 →</span>
               </div>
               <div class="progress-track">
-                <div class="progress-fill" style="width:${w}%;background:var(--delete);"></div>
+                <div class="progress-fill" style="width:${w}%;background:var(--accent);"></div>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-secondary);gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);gap:8px;flex-wrap:wrap;">
                 <span>${escapeHtml(b.note || "")}</span>
-                <span class="mono" style="color:var(--delete);font-weight:700;">~${(b.tokens||0).toLocaleString()} tok · 用过 ${b.used || 0} 个</span>
+                <span class="mono" style="color:var(--accent-ink);font-weight:700;">~${(b.tokens||0).toLocaleString()} tok · 用过 ${b.used || 0} 个</span>
               </div>
             </div>`;
         }).join("");
@@ -2440,19 +3150,19 @@
       const topUsed = [...SKILLS].filter(s => s.use > 0 && !s.lints.includes("node-modules-pollution")).sort((a,b) => b.use - a.use).slice(0, 10);
       const tEl = document.getElementById("top-used-box");
       if (!topUsed.length) {
-        tEl.innerHTML = `<div style="padding:14px;color:var(--ink-muted);font-size:12.5px;">未在本地历史日志中检测到明确的 Skill 调用记录（可能是新环境或使用其他 Agent 客户端）。</div>`;
+        tEl.innerHTML = `<div style="padding:14px;color:var(--ink-3);font-size:13px;">未在本地历史日志中检测到明确的 Skill 调用记录（可能是新环境或使用其他 Agent 客户端）。</div>`;
       } else {
         const maxU = topUsed[0].use || 1;
         tEl.innerHTML = topUsed.map(s => {
           const w = Math.max(12, Math.round((s.use / maxU) * 100));
           return `
-            <div class="click-row" style="padding:9px 12px;gap:5px;" onclick="jumpQuery('${escapeAttr(s.rel)}')">
+            <div class="click-row sheen-surface sheen-lift" style="padding:10px 13px;gap:6px;" onclick="jumpQuery('${escapeAttr(s.rel)}')">
               <div class="click-row-top">
-                <span class="mono" style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(s.name)}</span>
-                <span class="mono" style="font-size:12px;font-weight:700;color:var(--keep);white-space:nowrap;">${s.use} 次 →</span>
+                <span class="mono card-hover-title" style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);">${escapeHtml(s.name)}</span>
+                <span class="mono" style="font-size:12px;font-weight:700;color:var(--teal-ink);white-space:nowrap;">${s.use} 次 →</span>
               </div>
               <div class="progress-track">
-                <div class="progress-fill" style="width:${w}%;background:var(--keep);"></div>
+                <div class="progress-fill" style="width:${w}%;background:var(--teal);"></div>
               </div>
             </div>`;
         }).join("");
@@ -2463,14 +3173,14 @@
       if (conflicts.length) {
         document.getElementById("conflicts-card").style.display = "";
         document.getElementById("conflicts-grid").innerHTML = conflicts.map(c => `
-          <div class="click-row" onclick="jumpQuery('${escapeAttr(c.query || "")}')">
+          <div class="click-row sheen-surface sheen-lift" onclick="jumpQuery('${escapeAttr(c.query || "")}')">
             <div class="click-row-top">
-              <strong style="font-size:13.5px;">${escapeHtml(c.domain)}</strong>
+              <strong class="card-hover-title" style="font-size:14px;color:var(--ink);">${escapeHtml(c.domain)}</strong>
               <span class="chip chip-danger">${escapeHtml(c.count)}</span>
             </div>
-            <div style="font-size:12px;"><strong style="color:var(--keep);">建议主力：</strong><span class="mono">${escapeHtml(c.winner)}</span></div>
-            <div style="font-size:12px;color:var(--ink-secondary);"><strong style="color:var(--delete);">建议收拢：</strong>${escapeHtml(c.losers)}</div>
-            <div style="font-size:12px;font-weight:600;color:var(--brand);margin-top:2px;">点击去工作台核对 →</div>
+            <div style="font-size:12.5px;"><strong style="color:var(--teal-ink);">建议主力：</strong><span class="mono">${escapeHtml(c.winner)}</span></div>
+            <div style="font-size:12.5px;color:var(--ink-2);"><strong style="color:var(--accent-ink);">建议收拢：</strong>${escapeHtml(c.losers)}</div>
+            <div style="font-size:12px;font-weight:600;color:var(--accent-ink);margin-top:2px;">点击去工作台核对 →</div>
           </div>
         `).join("");
       }
@@ -2501,7 +3211,7 @@
         subEl.textContent = "目前没有任何被后台配置或 .skillignore 关闭的 Skill。";
         batchEl.style.display = "none";
         tbEl.style.display = "none";
-        listEl.innerHTML = `<div style="padding:16px;border-radius:10px;background:var(--keep-soft);color:var(--keep);font-size:13px;font-weight:600;">✓ 你的所有 Skill 均处于正常启用状态，没有任何被偷偷关闭的项目。</div>`;
+        listEl.innerHTML = `<div style="padding:16px;border-radius:var(--radius-bar);background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal-ink);font-size:13.5px;font-weight:600;">✓ 你的所有 Skill 均处于正常启用状态，没有任何被偷偷关闭的项目。</div>`;
         zomEl.innerHTML = "";
         return;
       }
@@ -2510,7 +3220,6 @@
       tbEl.style.display = liveAll.length ? "flex" : "none";
       subEl.textContent = `当前有 ${liveAll.length} 个在库 Skill 处于被关闭/暂存状态（已勾选重新启用 ${chosenCnt} 个）${zombies.length ? `；另发现 ${zombies.length} 条已删技能的僵尸配置残留` : ""}。`;
 
-      // Source pills
       const srcCounts = {};
       const srcNames = {};
       liveAll.forEach(e => {
@@ -2525,9 +3234,9 @@
 
       const filtered = getFilteredDisabledLive();
       if (!liveAll.length) {
-        listEl.innerHTML = `<div style="padding:14px;border-radius:10px;background:var(--keep-soft);color:var(--keep);font-size:13px;font-weight:600;">✓ 当前在库 Skill 中没有被隐藏关闭的项。</div>`;
+        listEl.innerHTML = `<div style="padding:14px;border-radius:var(--radius-bar);background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal-ink);font-size:13px;font-weight:600;">✓ 当前在库 Skill 中没有被隐藏关闭的项。</div>`;
       } else if (!filtered.length) {
-        listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:13px;">没有匹配的被关闭 Skill。</div>`;
+        listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-3);font-size:13px;">没有匹配的被关闭 Skill。</div>`;
       } else {
         listEl.innerHTML = filtered.map(e => {
           const on = !!REENABLE_STATE[e.id];
@@ -2544,8 +3253,8 @@
                   <span class="chip chip-neutral mono">${e.desc_tokens || 0} tok</span>
                   ${useHtml}
                 </div>
-                <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">
-                  关闭来源：<strong>${escapeHtml(e.source_label)}</strong>${e.config_path ? ` · <span class="mono">${escapeHtml(e.config_path)}</span>` : ""}
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;word-break:break-all;">
+                  关闭来源：<strong style="color:var(--ink-2);">${escapeHtml(e.source_label)}</strong>${e.config_path ? ` · <span class="mono">${escapeHtml(e.config_path)}</span>` : ""}
                 </div>
               </div>
               <button class="reenable-btn" data-on="${on}" onclick="toggleReenable('${escapeAttr(e.id)}')">
@@ -2557,12 +3266,12 @@
 
       if (zombies.length) {
         zomEl.innerHTML = `
-          <div class="fix-toggle-bar" onclick="toggleCleanZombies()" style="background:var(--bg);border-style:dashed;">
+          <div class="fix-toggle-bar" onclick="toggleCleanZombies()" style="background:var(--paper-2);border-style:dashed;">
             <div>
-              <div style="font-size:12.5px;font-weight:700;color:${CLEAN_ZOMBIES ? "var(--brand)" : "var(--ink-secondary)"};">
+              <div style="font-size:13px;font-weight:700;color:${CLEAN_ZOMBIES ? "var(--teal-ink)" : "var(--ink-2)"};">
                 ${CLEAN_ZOMBIES ? "✓ 已勾选：" : ""}顺手清理 ${zombies.length} 条「已卸载 Skill 的僵尸关闭记录」
               </div>
-              <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">
+              <div style="font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.5;">
                 这些 Skill 早已不在你电脑里，但配置文件里还留着它们的关闭记录（如：${zombies.slice(0, 6).map(z => escapeHtml(z.name)).join("、")}${zombies.length > 6 ? " 等" : ""}）。清理它们不会恢复已删文件，只让配置干净。
               </div>
             </div>
@@ -2585,7 +3294,7 @@
 
       const list = document.getElementById("issues-list");
       if (!issues.length) {
-        list.innerHTML = `<div style="padding:16px;border-radius:10px;background:var(--keep-soft);color:var(--keep);font-size:13px;font-weight:600;">✓ 所有 AI 工具的同步路径与配置均正常，没有发现路径错位或重复加载问题。</div>`;
+        list.innerHTML = `<div style="padding:16px;border-radius:var(--radius-bar);background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal-ink);font-size:13.5px;font-weight:600;">✓ 所有 AI 工具的同步路径与配置均正常，没有发现路径错位或重复加载问题。</div>`;
       } else {
         list.innerHTML = issues.map(iss => {
           const on = !!FIX_STATE[iss.id];
@@ -2596,20 +3305,20 @@
             <div class="issue-card ${iss.severity || "info"}">
               <div class="issue-top">
                 <div>
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
                     <span class="sev-chip ${iss.severity || "info"}">${sevText}</span>
                     <span class="chip chip-neutral">${escapeHtml(iss.tool || "")}</span>
                   </div>
-                  <h3 style="margin:0;font-size:14.5px;font-weight:700;">${escapeHtml(iss.title)}</h3>
+                  <h3 style="margin:0;font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);">${escapeHtml(iss.title)}</h3>
                 </div>
               </div>
-              <p style="margin:0;font-size:13px;color:var(--ink-secondary);">${escapeHtml(iss.summary || "")}</p>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.58;">${escapeHtml(iss.summary || "")}</p>
               ${whatHtml}
-              <div style="font-size:11.5px;color:var(--ink-muted);font-family:var(--font-mono);word-break:break-all;">涉及配置：${escapeHtml(iss.path || "")}</div>
+              <div class="path-slab">涉及配置：${escapeHtml(iss.path || "")}</div>
               <div class="fix-toggle-bar" onclick="toggleIssueFix('${escapeAttr(iss.id)}')">
                 <div>
-                  <div style="font-size:12.5px;font-weight:700;color:${on ? "var(--brand)" : "var(--ink-secondary)"};">${on ? "✓ 已纳入 AI 自动修复清单" : "暂不修复此项（点击右侧开关开启）"}</div>
-                  <div style="font-size:12px;color:var(--ink-secondary);margin-top:2px;">${escapeHtml(iss.fix_label || "")}</div>
+                  <div style="font-size:13px;font-weight:700;color:${on ? "var(--teal-ink)" : "var(--ink-2)"};">${on ? "✓ 已纳入 AI 自动修复清单" : "暂不修复此项（点击右侧开关开启）"}</div>
+                  <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${escapeHtml(iss.fix_label || "")}</div>
                 </div>
                 <div class="switch" data-on="${on}"></div>
               </div>
@@ -2620,26 +3329,26 @@
       // Tools panorama
       const tools = AUDIT_DATA.tools_overview || [];
       document.getElementById("tools-grid").innerHTML = tools.map(t => `
-        <div class="tool-tile">
-          <div style="font-size:13px;font-weight:700;">${escapeHtml(t.label)}</div>
-          <div class="mono" style="font-size:11px;color:var(--ink-muted);margin:3px 0 8px;word-break:break-all;">${escapeHtml(t.path)}</div>
-          <div style="display:flex;gap:8px;font-size:12px;">
+        <div class="tool-tile sheen-surface sheen-lift">
+          <div class="card-hover-title" style="font-size:13.5px;font-weight:700;color:var(--ink);">${escapeHtml(t.label)}</div>
+          <div class="mono" style="font-size:11.5px;color:var(--ink-3);margin:4px 0 9px;word-break:break-all;">${escapeHtml(t.path)}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px;">
             <span class="chip chip-neutral">共 ${t.total}</span>
             <span class="chip chip-neutral">软链 ${t.linked}</span>
             <span class="chip chip-neutral">实体 ${t.local}</span>
           </div>
         </div>
-      `).join("") || `<div style="font-size:13px;color:var(--ink-muted);">未发现已安装的全局工具目录。</div>`;
+      `).join("") || `<div style="font-size:13px;color:var(--ink-3);">未发现已安装的全局工具目录。</div>`;
 
       // Workspace skills
       const ws = AUDIT_DATA.workspace_skills || [];
       const wsBox = document.getElementById("ws-skills-box");
       if (ws.length) {
         wsBox.innerHTML = `
-          <div style="padding:14px 16px;border-radius:10px;background:var(--project-soft);border:1px solid var(--project-border);">
-            <div style="font-size:13px;font-weight:700;color:var(--project);margin-bottom:6px;">当前工作区已隔离的项目级 Skill（${ws.length} 个 · 仅在当前项目生效，绝不污染全局）</div>
+          <div style="padding:14px 16px;border-radius:var(--radius-bar);background:var(--warn-soft);border:1px solid var(--warn-border);">
+            <div style="font-size:13px;font-weight:700;color:var(--warn-ink);margin-bottom:8px;">当前工作区已隔离的项目级 Skill（${ws.length} 个 · 仅在当前项目生效，绝不污染全局）</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              ${ws.map(w => `<span class="chip" style="background:var(--bg-elevated);border:1px solid var(--project-border);color:var(--ink);">${escapeHtml(w.name)} <span class="mono" style="color:var(--ink-muted);">${w.desc_tokens}t</span></span>`).join("")}
+              ${ws.map(w => `<span class="chip" style="background:var(--paper);border:1px solid var(--warn-border);color:var(--ink);">${escapeHtml(w.name)} <span class="mono" style="color:var(--ink-3);">${w.desc_tokens}t</span></span>`).join("")}
             </div>
           </div>`;
       } else {
@@ -2654,7 +3363,6 @@
 
       document.getElementById("list-showing").textContent = `勾选当前显示的 ${arr.length} 项（共 ${SKILLS.length} 个）`;
 
-      // Contextual Focus Banner when user actively narrowed down by search or category
       const fBanner = document.getElementById("focus-banner");
       const fText = document.getElementById("focus-banner-text");
       if (fBanner && fText) {
@@ -2670,7 +3378,7 @@
 
       const box = document.getElementById("skill-list");
       if (!arr.length) {
-        box.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-muted);padding:36px;">没有符合条件的 Skill，试试清空搜索词或切换上方筛选标签。</div>`;
+        box.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-3);padding:36px;">没有符合条件的 Skill，试试清空搜索词或切换上方筛选标签。</div>`;
         updateSelectionUI();
         return;
       }
@@ -2693,7 +3401,7 @@
 
         const projInput = s.tier === "project" ? `
           <div class="proj-path-box">
-            <span style="font-weight:600;color:var(--project);">目标项目文件夹：</span>
+            <span style="font-weight:600;color:var(--warn-ink);">目标项目文件夹：</span>
             <input type="text" value="${escapeAttr(s.projectTarget)}" placeholder="例如：D:\\我的项目 或 ~/projects/my-app（留空则由 AI 推荐/询问）"
                    oninput="setProjectTarget(${s.id}, this.value)" />
           </div>` : "";
@@ -2704,10 +3412,10 @@
         }).join("");
 
         return `
-          <div class="skill-row" data-skill-id="${s.id}" data-modified="${mod}" data-selected="${selected}">
+          <div class="skill-row sheen-surface" data-skill-id="${s.id}" data-modified="${mod}" data-selected="${selected}">
             <input type="checkbox" class="row-checkbox" ${selected ? "checked" : ""} aria-label="勾选 ${escapeAttr(s.rel)}"
                    onchange="toggleRowSelect(${s.id}, this.checked)" />
-            <div>
+            <div style="min-width:0;">
               <div class="skill-head">
                 <span class="skill-name">${escapeHtml(s.rel)}</span>
                 <span class="chip chip-domain">${escapeHtml(s.domain)}</span>
@@ -2745,21 +3453,21 @@
       reenabledList.forEach(e => {
         rows.push(`
           <div class="ledger-row">
-            <div><span class="chip chip-used">重新启用</span> <code style="margin:0 6px;font-weight:700;">${escapeHtml(e.skill)}</code> <span style="color:var(--ink-muted);">解除 ${escapeHtml(e.source_label)} 的关闭状态</span></div>
+            <div><span class="chip chip-used">重新启用</span> <code style="margin:0 6px;font-weight:700;">${escapeHtml(e.skill)}</code> <span style="color:var(--ink-3);">解除 ${escapeHtml(e.source_label)} 的关闭状态</span></div>
             <button class="btn btn-sm btn-ghost" onclick="toggleReenable('${escapeAttr(e.id)}')">撤销</button>
           </div>`);
       });
       enabledFixes.forEach(f => {
         rows.push(`
           <div class="ledger-row">
-            <div><span class="chip chip-warn">配置修复</span> <strong style="margin-left:6px;">${escapeHtml(f.fix_label || f.title)}</strong></div>
+            <div><span class="chip chip-warn">配置修复</span> <strong style="margin-left:6px;color:var(--ink);">${escapeHtml(f.fix_label || f.title)}</strong></div>
             <button class="btn btn-sm btn-ghost" onclick="toggleIssueFix('${escapeAttr(f.id)}')">取消</button>
           </div>`);
       });
       if (zombieList.length && CLEAN_ZOMBIES) {
         rows.push(`
           <div class="ledger-row">
-            <div><span class="chip chip-warn">清理僵尸</span> <strong style="margin-left:6px;">清理 ${zombieList.length} 条已删 Skill 的残留关闭记录</strong></div>
+            <div><span class="chip chip-warn">清理僵尸</span> <strong style="margin-left:6px;color:var(--ink);">清理 ${zombieList.length} 条已删 Skill 的残留关闭记录</strong></div>
             <button class="btn btn-sm btn-ghost" onclick="toggleCleanZombies()">取消</button>
           </div>`);
       }
@@ -2769,16 +3477,16 @@
             <div>
               <span class="chip chip-mod">手动微调</span>
               <code style="margin:0 6px;font-weight:700;">${escapeHtml(s.rel)}</code>
-              <span style="color:var(--ink-muted);">${TIER_INFO[s.defaultTier].label}</span>
+              <span style="color:var(--ink-3);">${TIER_INFO[s.defaultTier].label}</span>
               <strong style="margin:0 4px;">→</strong>
-              <strong style="color:${TIER_INFO[s.tier].color};">${TIER_INFO[s.tier].label}</strong>
-              ${s.tier === "project" && s.projectTarget ? `<span class="mono" style="margin-left:6px;color:var(--project);">(${escapeHtml(s.projectTarget)})</span>` : ""}
+              <strong style="color:${TIER_INFO[s.tier].ink};">${TIER_INFO[s.tier].label}</strong>
+              ${s.tier === "project" && s.projectTarget ? `<span class="mono" style="margin-left:6px;color:var(--warn-ink);">(${escapeHtml(s.projectTarget)})</span>` : ""}
             </div>
             <button class="btn btn-sm btn-ghost" onclick="undoSkillChange(${s.id})">撤销</button>
           </div>`);
       });
       if (!rows.length) {
-        rows.push(`<div class="ledger-row" style="color:var(--ink-secondary);">你当前采用的是完整的 AI 推荐平衡方案（尚未手动微调单项，也可以直接复制下方指令让 AI 执行）。</div>`);
+        rows.push(`<div class="ledger-row" style="color:var(--ink-2);">你当前采用的是完整的 AI 推荐平衡方案（尚未手动微调单项，也可以直接复制下方指令让 AI 执行）。</div>`);
       }
       ledgerEl.innerHTML = rows.join("");
 
@@ -2805,7 +3513,7 @@
       const lines = [];
       lines.push("请帮我执行以下本机 Skill 体检后的最终整理与配置修复方案（请直接使用你具备的工具安全代我执行，无需让我手动敲命令）：");
       lines.push("");
-      lines.push(`### 目标概览`);
+      lines.push("### 目标概览");
       lines.push(`- 预计将全局常驻上下文从 ~${BEFORE_TOK.toLocaleString()} tokens 调整为 ~${keepTok.toLocaleString()} tokens（变化 ${savedPct >= 0 ? "-" + savedPct : "+" + Math.abs(savedPct)}%）`);
       lines.push(`- 最终结构：全局常驻 ${byTier.keep.length} 个｜暂存停用（0 Token 占用）${byTier.stash.length} 个｜移入单项目 ${byTier.project.length} 个｜卸载清理 ${byTier.delete.length} 项`);
       lines.push("");
@@ -2858,7 +3566,7 @@
       lines.push("");
 
       if (enabledFixes.length || (zombieList && zombieList.length && CLEAN_ZOMBIES)) {
-        lines.push(`### 7. 一并修复以下隐藏配置与路径问题`);
+        lines.push("### 7. 一并修复以下隐藏配置与路径问题");
         enabledFixes.forEach((f, idx) => {
           lines.push(`${idx + 1}. [${f.tool}] ${f.fix_label || f.title}（涉及：${f.path}）`);
         });
@@ -2933,14 +3641,12 @@
         if (s.tier !== s.defaultTier || s.projectTarget !== s.defaultProjectTarget) modCount++;
       });
 
-      // Update Rail & Glossary counters
-      ["keep","stash","project","delete"].forEach(t => {
+      ["keep", "stash", "project", "delete"].forEach(t => {
         document.getElementById(`rail-${t}`).textContent = counts[t];
         const g = document.getElementById(`g-${t}`);
         if (g) g.textContent = `${counts[t]} 个`;
       });
 
-      // Update 0-100 Health Score Gauge (Defaults to CURRENT reality, switches smoothly to PROJECTED)
       const curS = computeCurrentScore();
       const projS = computeProjectedScore();
       const isCur = gaugeMode === "current";
@@ -2955,28 +3661,28 @@
       const arc = document.getElementById("gauge-arc");
       const offset = 276.46 * (1 - activeS.total / 100);
       arc.setAttribute("stroke-dashoffset", offset.toFixed(1));
-      arc.setAttribute("stroke", vis.color);
+      arc.setAttribute("stroke", vis.stroke);
 
       const gScore = document.getElementById("gauge-score");
       gScore.textContent = activeS.total;
-      gScore.style.color = vis.color;
+      gScore.style.color = vis.ink;
       document.getElementById("gauge-subtitle").textContent = isCur ? "当前实测健康分（未改动前）" : "按当前方案执行后预计得分";
 
       const gStat = document.getElementById("gauge-status");
       gStat.textContent = vis.label;
-      gStat.style.color = vis.color;
+      gStat.style.color = vis.ink;
       gStat.style.background = vis.soft;
+      gStat.style.borderColor = vis.border;
 
       const scoreDiff = projS.total - curS.total;
       const scCmp = document.getElementById("gauge-score-compare");
-      scCmp.innerHTML = `${curS.total} → <span style="color:${scoreVisual(projS.total).color};">${projS.total} 分</span> (${scoreDiff >= 0 ? "+" + scoreDiff : scoreDiff})`;
+      scCmp.innerHTML = `${curS.total} → <span style="color:${scoreVisual(projS.total).ink};">${projS.total} 分</span> (${scoreDiff >= 0 ? "+" + scoreDiff : scoreDiff})`;
 
       const delta = BEFORE_TOK - keepTok;
       const deltaPct = BEFORE_TOK ? Math.round((delta / BEFORE_TOK) * 100) : 0;
       const tkCmp = document.getElementById("gauge-tok-compare");
-      tkCmp.innerHTML = `${BEFORE_TOK.toLocaleString()} → <strong>${keepTok.toLocaleString()}</strong> <span style="color:${delta >= 0 ? "var(--keep)" : "var(--delete)"};font-weight:700;">(${delta >= 0 ? "-" + deltaPct : "+" + Math.abs(deltaPct)}%)</span>`;
+      tkCmp.innerHTML = `${BEFORE_TOK.toLocaleString()} → <strong>${keepTok.toLocaleString()}</strong> <span style="color:${delta >= 0 ? "var(--teal-ink)" : "var(--accent-ink)"};font-weight:700;">(${delta >= 0 ? "-" + deltaPct : "+" + Math.abs(deltaPct)}%)</span>`;
 
-      // Score Breakdown transparency panel
       const sb = document.getElementById("score-breakdown");
       if (sb) {
         sb.innerHTML = `
@@ -2987,7 +3693,7 @@
         `;
       }
 
-      // Update Stage 1 Diagnosis Hero Banner
+      // Stage 1 Diagnosis Hero Banner
       const heroEl = document.getElementById("diag-hero");
       if (heroEl) {
         const curVis = scoreVisual(curS.total);
@@ -3002,34 +3708,37 @@
         if (warnIssues > 0) summaryParts.push(`另有 ${warnIssues} 项同步/路径隐患待修复`);
         heroEl.innerHTML = `
           <div>
-            <div class="diag-hero-eyebrow" style="background:${curVis.soft};color:${curVis.color};">当前体检实测 · ${curVis.label}</div>
-            <h1>你当前的 Skill 生态健康度为 <span class="mono" style="color:${curVis.color};">${curS.total} 分</span></h1>
-            <p>${escapeHtml(summaryParts.join("；"))}。按当前右侧方案清理后，健康分可提升至 <strong style="color:${projVis.color};">${projS.total} 分</strong>（省去 ${Math.max(0, deltaPct)}% 常驻上下文）。</p>
+            <div class="diag-hero-top">
+              <span class="kicker">DIAGNOSTIC OVERVIEW</span>
+              <span class="diag-hero-badge" style="background:${curVis.soft};color:${curVis.ink};border-color:${curVis.border};">${curVis.label}</span>
+            </div>
+            <h1>当前 Skill 生态健康度为 <em style="color:${curVis.ink};">${curS.total} 分</em></h1>
+            <p>${escapeHtml(summaryParts.join("；"))}。按当前右侧方案清理后，健康分可提升至 <strong style="color:${projVis.ink};">${projS.total} 分</strong>（省去 ${Math.max(0, deltaPct)}% 常驻上下文）。</p>
           </div>
           <div class="diag-compare-box">
             <div class="diag-metric">
               <div class="diag-metric-lbl">当前现状</div>
-              <div class="diag-metric-score" style="color:${curVis.color};">${curS.total}分</div>
+              <div class="diag-metric-score" style="color:${curVis.ink};">${curS.total}分</div>
               <div class="diag-metric-sub">${BEFORE_TOK.toLocaleString()} tok</div>
             </div>
-            <div class="diag-arrow">→</div>
+            <div class="diag-arrow" aria-hidden="true">→</div>
             <div class="diag-metric">
               <div class="diag-metric-lbl">整理后预计</div>
-              <div class="diag-metric-score" style="color:${projVis.color};">${projS.total}分</div>
+              <div class="diag-metric-score" style="color:${projVis.ink};">${projS.total}分</div>
               <div class="diag-metric-sub">${keepTok.toLocaleString()} tok</div>
             </div>
           </div>
         `;
       }
 
-      // Update Sticky Action Dock summary
+      // Sticky Action Dock summary
       const dockSum = document.getElementById("dock-summary");
       if (dockSum) {
         dockSum.innerHTML = `
-          <span>健康分 <strong class="mono">${curS.total} → <span style="color:${scoreVisual(projS.total).color};">${projS.total}分</span></strong></span>
-          <span>·</span>
+          <span>健康分 <strong class="mono">${curS.total} → <span style="color:${scoreVisual(projS.total).ink};">${projS.total}分</span></strong></span>
+          <span aria-hidden="true">·</span>
           <span>常驻 <strong class="mono">${counts.keep}</strong> 个（<strong class="mono">${keepTok.toLocaleString()} tok</strong>，${delta >= 0 ? "省 " + deltaPct + "%" : "增 " + Math.abs(deltaPct) + "%"}）</span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span>暂存 ${counts.stash}｜清理 ${counts.delete}</span>
         `;
       }
@@ -3037,20 +3746,18 @@
 
       // Stacked proportional bar
       const tot = Math.max(1, SKILLS.length);
-      document.getElementById("tier-seg-bar").innerHTML = ["keep","stash","project","delete"].map(t => {
+      document.getElementById("tier-seg-bar").innerHTML = ["keep", "stash", "project", "delete"].map(t => {
         const w = (counts[t] / tot) * 100;
-        return w > 0 ? `<div class="seg-piece" onclick="jumpTier('${t}')" style="width:${w.toFixed(2)}%;background:${TIER_INFO[t].color};" title="${TIER_INFO[t].label}: ${counts[t]} 个"></div>` : "";
+        return w > 0 ? `<div class="seg-piece" onclick="jumpTier('${t}')" style="width:${w.toFixed(2)}%;background:${TIER_INFO[t].bar};" title="${TIER_INFO[t].label}: ${counts[t]} 个"></div>` : "";
       }).join("");
 
       const reenCount = DISABLED_ENTRIES.filter(e => e.exists && REENABLE_STATE[e.id]).length;
       const totalChanges = modCount + reenCount;
-      // Update change badges
       const cb = document.getElementById("nav-changes-badge");
       cb.textContent = totalChanges;
       cb.style.display = totalChanges > 0 ? "" : "none";
       document.getElementById("top-cta-text").textContent = totalChanges > 0 ? `直达第 4 步（已调 ${totalChanges} 项）` : "直达第 4 步生成指令";
 
-      // Update filter pills
       const pillLabels = {
         all: `全部 (${SKILLS.length})`,
         keep: `全局常驻 (${counts.keep})`,
